@@ -9,6 +9,7 @@ import {createThemeController} from '../../lib/theme';
 import {SceneLink, RoutePathContext} from './SceneLink';
 import {Media} from './Media';
 import {ASSETS, liveStars, StudioShell, VideoWipeCompare} from './StudioShell';
+import {EngineeringSpecimenGrid} from './StudioHome';
 
 const storagePrefix = 'kenny-space-return:v2:';
 const initialControls = {query: '', practice: 'all', sort: 'selected', archived: false, options: false, selected: curated[0].id};
@@ -716,7 +717,7 @@ function Ai({entries, lang}) {
 function Execution({lang}) {
   const text = (zh, en) => localized(lang, zh, en);
   const lens = lensInfo.execution;
-  const evidence = anchor => ({view: 'about', source: 'execution', anchor});
+  const aboutEntry = anchor => ({view: 'about', source: 'execution', anchor});
 
   return (
     <article className="ba-doc ex-lens-room ba-enter">
@@ -730,66 +731,58 @@ function Execution({lang}) {
       <div className="ex-detail-spread">
         <div>
           <div className="ex-specimen-board" style={{width: '100%'}}>
-            <div className="ex-specimen-grid">
-              <div className="ex-specimen-cell">
-                <span className="mono">STAGE 01 · PREMISE &amp; SCRIPT</span>
-                <strong>{text('理解剧本与提取角色资产', 'Script & Character Asset Lock')}</strong>
-                <small className="mono">{text('10 集角色消歧 1,285s → 24s', '10-Ep Disambiguation 1,285s → 24s')}</small>
-              </div>
-              <div className="ex-specimen-cell">
-                <span className="mono">STAGE 02 · INDEPENDENT GRADING</span>
-                <strong>≈18% → 9.53%</strong>
-                <small className="mono">{text('固定评测集动作过载与景别失当率', 'Fixed-Set Shot Defect Rate')}</small>
-              </div>
-              <div className="ex-specimen-cell is-cobalt">
-                <span className="mono">STAGE 03 · BOUNDED RECOVERY</span>
-                <strong>{text('20 集连续自愈完赛', '20 Episodes Completed')}</strong>
-                <small className="mono">{text('熔断、动态并发与断点恢复', 'Circuit Breaking & Checkpoint Recovery')}</small>
-              </div>
-              <div className="ex-specimen-cell">
-                <span className="mono">STAGE 04 · VERIFICATION</span>
-                <strong>{text('独立门禁与成本上限', 'Cost-Capped Quality Gate')}</strong>
-                <small className="mono">{text('把模型输出落到可核验环节', 'Verifiable Acceptance Criteria')}</small>
-              </div>
-            </div>
+            <EngineeringSpecimenGrid text={text} />
           </div>
 
           <div className="ba-exec-stats" style={{marginTop: '28px'}}>
             <div className="ex-clean-stat">
-              <span className="mono ex-placard-no">{text('实证锚点 A · 固定评测集', 'EVIDENCE A · FIXED EVALUATION SET')}</span>
-              <p>{text('同一固定集合上的动作过载与景别失当问题率从 ≈18% 降至 9.53%。', 'Rate of overloaded action and unsuitable shot scale dropped from ≈18% to 9.53% on the fixed set.')}</p>
-              <SceneLink className="ba-inline-link mono" route={evidence('storyboard-evaluation')} lang={lang}>
-                {text('核对公开履历中的评测记录 →', 'SEE EVALUATION ENTRY →')}
+              <span className="mono ex-placard-no">{text('取舍 01 · 分支与上下文', 'PRINCIPLE 01 · BRANCHES & CONTEXT')}</span>
+              <p>{text('一条分支里发生过什么，由代码记住；模型每次写作或编辑，只取当下需要的剧情和设定。基准实测中扩写交付率升至 99.6%、耗时降 76.8%，对话编辑完成度达 94.25%。', 'Code remembers what happened in each branch, while the model gets only the context needed for the scene—lifting expansion delivery to 99.6% (-76.8% latency) with 94.25% chat completion.')}</p>
+              <SceneLink className="ba-inline-link mono" route={aboutEntry('interactive-story')} lang={lang}>
+                {text('互动剧创作 →', 'INTERACTIVE STORY →')}
               </SceneLink>
             </div>
             <div className="ex-clean-stat">
-              <span className="mono ex-placard-no">{text('实证锚点 B · 单次长任务实测', 'EVIDENCE B · LONG-RUN RECOVERY')}</span>
-              <p>{text('一次实际运行中遇中途报错自动恢复，并跑完全部 20 集交付。', 'One observed production run recovered from mid-run failures to complete all 20 episodes.')}</p>
-              <SceneLink className="ba-inline-link mono" route={evidence('storyboard-recovery')} lang={lang}>
-                {text('核对公开履历中的恢复记录 →', 'SEE RECOVERY ENTRY →')}
+              <span className="mono ex-placard-no">{text('取舍 02 · 独立评测', 'PRINCIPLE 02 · INDEPENDENT EVALUATION')}</span>
+              <p>{text('生成和评测各自独立，用同一组固定样例比较每次改动，只对真正影响成片的问题返工。同一评测集上分镜问题率由约 18% 降至 9.53%。', 'Evaluate shots separately on a fixed set of examples and reserve rework for issues that affect the finished sequence—cutting storyboard defects from ~18% to 9.53%.')}</p>
+              <SceneLink className="ba-inline-link mono" route={aboutEntry('storyboard-evaluation')} lang={lang}>
+                {text('分镜评测 →', 'STORYBOARD EVALUATION →')}
+              </SceneLink>
+            </div>
+            <div className="ex-clean-stat">
+              <span className="mono ex-placard-no">{text('取舍 03 · 断点续跑', 'PRINCIPLE 03 · RESUMABLE WORK')}</span>
+              <p>{text('长任务分段保存进度，服务不稳时放慢或暂停，恢复后直接从断点接上。一次含 1,621 次请求的 20 集实测，中途出错后自动续跑并全部交付。', 'Save progress in stages so work can pause when services falter and pick up from checkpoints—completing one 20-episode, 1,621-call run despite mid-run failures.')}</p>
+              <SceneLink className="ba-inline-link mono" route={aboutEntry('storyboard-recovery')} lang={lang}>
+                {text('长任务恢复 →', 'STORYBOARD RECOVERY →')}
+              </SceneLink>
+            </div>
+            <div className="ex-clean-stat">
+              <span className="mono ex-placard-no">{text('取舍 04 · 角色与检索', 'PRINCIPLE 04 · IDENTITY & RETRIEVAL')}</span>
+              <p>{text('先汇总各集线索再认人，再靠专门的数据结构筛掉不合条件的片段组合。10 集样本角色消歧从 1,285 秒压到 24 秒（约 54×），片段检索工作获国家授权发明专利。', 'Collect clues across episodes before matching characters, and use a dedicated structure to prune clip combinations—cutting 10-episode matching from 1,285s to 24s (~54×), with a granted retrieval patent.')}</p>
+              <SceneLink className="ba-inline-link mono" route={aboutEntry('short-drama-identity')} lang={lang}>
+                {text('短剧与专利 →', 'CHARACTER IDENTITY & PATENT →')}
               </SceneLink>
             </div>
           </div>
         </div>
 
         <aside className="ex-placard">
-          <span className="mono ex-placard-no">ENGINEERING CAPABILITY</span>
-          <h2 className="ex-placard-title">{text('复杂 AI 系统工程与交付', 'AI Systems & Production Delivery')}</h2>
-          <p className="ex-placard-medium mono">ARCHITECTURE · QUALITY GATES · FAULT RECOVERY</p>
+          <span className="mono ex-placard-no">{text('工程手记', 'ENGINEERING NOTES')}</span>
+          <h2 className="ex-placard-title">{text('从一段生成到整部作品', 'Beyond a Single Scene')}</h2>
           <p className="ex-placard-note">
             {text(
-              '2026 年负责 AI 漫剧生成系统的技术方案、质量评估与验收标准。将分镜质检打分独立出来并设定自动纠错成本上限，通过熔断、动态并发与断点恢复处理长任务偶发故障。',
-              'Led technical design, quality evaluation and acceptance criteria for the 2026 AI comics generation system, combining independent grading with cost-capped bounded recovery.'
+              '一段剧情写得顺，接到下一幕还要对得上。场景多了，哪些地方值得重做、出了错从哪里接着来，也成了创作的一部分。',
+              'A scene can read well on its own and still need to fit the next one. As the scenes add up, deciding what to redo and where to resume after a failure becomes part of making the work.'
             )}
           </p>
           <p className="ex-placard-note" style={{fontSize: '12px'}}>
             {text(
-              '注：公开材料源自个人履历，两条记录可核对网页引用与各自口径。',
-              'Note: Public data comes from my work record; linked entries allow checking exact scope.'
+              '关于页收录了工程经历，也附有 CV PDF 链接。',
+              'The About page has the work history and a link to the CV PDF.'
             )}
           </p>
           <div className="ex-placard-links mono">
-            <SceneLink route={evidence('storyboard-generation')} lang={lang}>{text('查看完整技术职责 →', 'TECHNICAL RESPONSIBILITIES →')}</SceneLink>
+            <SceneLink route={aboutEntry('interactive-story')} lang={lang}>{text('工程经历 →', 'ENGINEERING BIO →')}</SceneLink>
             <SceneLink route={{view: 'projects', source: 'execution'}} lang={lang}>{text('浏览项目馆藏 →', 'BROWSE CATALOGUE →')}</SceneLink>
           </div>
         </aside>
@@ -832,101 +825,116 @@ const ABOUT_VARIANTS = [
 const ABOUT_EXPERIENCES = [
   {
     period: '2026',
-    titleZh: 'AI 漫剧生成系统',
-    titleEn: 'AI Comics & Storyboard Generation',
-    roleZh: '项目技术侧负责人',
-    roleEn: 'Technical Lead',
-    metricZh: '≈18% → 9.53% 镜头问题率 · 20 集连续自愈完赛',
-    metricEn: '≈18% → 9.53% Shot Defect Rate · 20-Ep Autonomous Run',
-    summaryZh: '统筹端到端技术方案，打通剧本理解、角色资产提取与分镜生成全流程；建立自动化质检与验收标准，让长生成任务可评估、能自愈。',
-    summaryEn: 'Shaped system architecture connecting script understanding, asset extraction and storyboard generation, with automated grading and bounded recovery.',
+    titleZh: '多分支互动剧创作系统',
+    titleEn: 'Interactive Story Systems',
+    roleZh: '剧情创作与编辑',
+    roleEn: 'Story writing and editing',
+    metricZh: '扩写交付 91.9% → 99.6% · 耗时降 76.8% · 对话完成度 94.25%',
+    metricEn: 'Delivery 91.9% → 99.6% · -76.8% Latency · 94.25% Chat',
+    summaryZh: '从读原作到扩写分支，模型要能写出新的情节，也得接住这条分支里已经发生的事。',
+    summaryEn: 'From reading the source to drafting new branches, the system has to make room for new scenes while respecting what has already happened in each branch.',
     bulletsZh: [
-      '拆解结构化分镜与多镜头生成，引入独立的质检打分与有成本上限的纠错机制。',
-      '在固定评测集上，动作过载与景别失当问题率由约 18% 降至 9.53%（相对降低约 47%）。',
-      '落地 LLM 熔断、动态并发与断点自愈；在 20 集长任务实测中，遇偶发报错可自动恢复并完成交付。'
+      '模型读故事、写情节，代码记录分支状态并在落稿前检查剧情冲突，基准实测下扩写交付率升至 99.6%、耗时降 76.8%。',
+      '对话编辑时只取本次修改涉及的场景和设定，评测完成度达 94.25%。'
     ],
     bulletsEn: [
-      'Decomposed scripts into structured multi-shot storyboards with independent quality grading and cost-capped auto-correction.',
-      'On a fixed evaluation set, action-overload and shot-scale issues fell from ~18% to 9.53% (a ~47% relative reduction).',
-      'Added circuit breaking, concurrency control and bounded recovery; a 20-episode run completed despite mid-run failures.'
+      'Models read and write the story while code tracks branch state and checks for conflicts—lifting expansion delivery from 91.9% to 99.6% and cutting latency by 76.8%.',
+      'Chat editing retrieves only the scenes and facts relevant to the change, reaching 94.25% eval completion.'
+    ]
+  },
+  {
+    period: '2026',
+    titleZh: 'AI 漫剧与多镜头生成',
+    titleEn: 'AI Comics & Storyboard Systems',
+    roleZh: '分镜评测与恢复',
+    roleEn: 'Storyboard evaluation and recovery',
+    metricZh: '固定集问题率 ≈18% → 9.53% · 单次 20 集 1,621 请求续跑完赛',
+    metricEn: 'Defect Rate ≈18% → 9.53% · 20-Ep 1,621-Call Recovered Run',
+    summaryZh: '把剧本和角色素材转成一组镜头。镜头要能逐个检查，长任务中断后也要能接着做。',
+    summaryEn: 'Scripts and character assets become sequences of shots. Each shot needs to be checkable, and long runs need a place to resume.',
+    bulletsZh: [
+      '用固定样例独立检查分镜，按动作和景别问题对成片的影响决定是否返工，问题率由约 18% 降至 9.53%。',
+      '分段保存进度并在服务波动时放慢或暂停；一次含 1,621 次请求的 20 集实测遇错自动续跑并全部交付。'
+    ],
+    bulletsEn: [
+      'Evaluated shots separately on a fixed set of examples and reserved rework for issues affecting the finished sequence, cutting defects from ~18% to 9.53%.',
+      'Saved progress in stages to pause when services falter; one 20-episode, 1,621-call test run recovered from mid-run failures and delivered all episodes.'
     ]
   },
   {
     period: '2025–2026',
-    titleZh: '短剧智能剪辑与人物身份一致性',
-    titleEn: 'Short-Drama Editing & Identity Lock',
-    roleZh: '方向主导',
-    roleEn: 'Workstream Lead',
-    metricZh: '1,285s → 24s 角色消歧（提速 98%） · 23m → 5m 理解调度',
-    metricEn: '1,285s → 24s Identity Disambiguation · 23m → 5m Orchestration',
-    summaryZh: '针对多集短剧剪辑中人物“忽变、认错”的痛点，设计跨集角色对齐与高光检索链路，让自动化剪辑始终咬住同一主角。',
-    summaryEn: 'Solved character drift across episodic short dramas via cross-episode identity tracking, entity alignment and highlight retrieval.',
+    titleZh: '短剧理解与角色一致性',
+    titleEn: 'Short-Drama Understanding & Retrieval',
+    roleZh: '角色对齐与片段检索',
+    roleEn: 'Character matching and clip retrieval',
+    metricZh: '10 集角色消歧 1,285s → 24s（≈54×）· 片段检索获授权发明专利',
+    metricEn: '10-Ep Matching 1,285s → 24s (~54×) · Granted Retrieval Patent',
+    summaryZh: '给短剧找剪辑素材，先要认清不同集里的同一个人，再从候选片段里找到合适的组合。',
+    summaryEn: 'Finding footage for a short-drama edit starts with recognizing the same character across episodes and finding clips that fit together.',
     bulletsZh: [
-      '优化底层数据服务、并发调度与特征缓存，将多模态模型接入高并发的成片管线。',
-      '在 10 集测试样本中，角色消歧耗时从 1,285 秒降至 24 秒（耗时减少约 98%）；理解调度从 23 分钟缩短至约 5 至 6 分钟。'
+      '把各集的角色线索放在一起核对身份，10 集样本下消歧耗时从 1,285 秒压至 24 秒（耗时取整，约 54×）。',
+      '为片段组合检索和去重设计专门数据结构，获第一发明人国家授权发明专利。'
     ],
     bulletsEn: [
-      'Optimized data services, concurrent scheduling and feature caching for high-throughput multimodal editing pipelines.',
-      'On a 10-episode test sample, identity disambiguation dropped from 1,285s to 24s; orchestration fell from 23 min to 5–6 min.'
+      'Combined clues across episodes to keep identities consistent, cutting 10-episode matching from 1,285s to 24s (rounded, ~54×).',
+      'Designed a dedicated data structure for clip combination retrieval and deduplication, earning a granted invention patent (1st inventor).'
     ]
   },
   {
     period: '2025',
-    titleZh: '电商文案风格化改写',
-    titleEn: 'E-Commerce Copy Style Adaptation',
-    roleZh: '核心算法工程师',
-    roleEn: 'Core Algorithm Engineer',
-    metricZh: 'Qwen2.5-7B SFT · 5 类直播带货风格稳定生成',
-    metricEn: 'Qwen2.5-7B SFT · 5 Stylized Copywriting Modes',
-    summaryZh: '为数字人带货场景打造商品文案风格化改写链路，覆盖训练集构建、模型微调到自动化评测全流程。',
-    summaryEn: 'Engineered an end-to-end stylized copywriting pipeline for digital-human livestreams, from synthetic dataset curation to SFT and evals.',
+    titleZh: '领域风格化生成',
+    titleEn: 'Stylized Copywriting Adaptation',
+    roleZh: '商品文案改写',
+    roleEn: 'Product copy rewriting',
+    metricZh: '稳定适配 5 类风格文案改写 · 风格与内容分维评测',
+    metricEn: '5 Stylized Copywriting Modes · Separate Style & Meaning Checks',
+    summaryZh: '同一件商品在直播里可以有不同说法。训练和评测都要照顾语气，也要留住原意。',
+    summaryEn: 'The same product can be described in different ways on a livestream. Training and evaluation focus on whether the rewrite fits the voice and keeps the source meaning.',
     bulletsZh: [
-      '设计“原文 → 风格画像 → 改写文案”的数据生成管道，配合多维度自动评测保证改写质量。',
-      '基于 Qwen2.5-7B 完成监督微调（SFT），支持 5 种文案风格，利用结构化风格约束解决训练 loss 震荡问题。'
+      '用原文、风格描述和改写样例组织训练材料，稳定适配 5 类风格文案改写。',
+      '评测时分别检查风格和内容，让两类偏差都看得见。'
     ],
     bulletsEn: [
-      'Designed a source-text → style-profile → rewrite dataset synthesis workflow with multi-dimensional automated evaluation.',
-      'Fine-tuned Qwen2.5-7B across 5 copy styles, using structured style constraints to stabilize training convergence.'
+      'Built training material around source copy, style profiles, and example rewrites to support 5 distinct copywriting voices.',
+      'Checked style and meaning separately so both kinds of drift stay visible.'
     ]
   },
   {
     period: '2024',
-    titleZh: '企业文档问答、安全审核与意图识别',
-    titleEn: 'Enterprise RAG, Safety & Intent Recognition',
-    roleZh: '核心算法工程师',
-    roleEn: 'Core Algorithm Engineer',
-    metricZh: '≈90% 内部测试集召回率与问答准确率',
-    metricEn: '≈90% Recall & Answer Accuracy on Internal Benchmarks',
-    summaryZh: '负责企业级 RAG 问答、大模型安全审核与语音机器人意图识别，围绕检索准确率与交互质量打磨完整链路。',
-    summaryEn: 'Led enterprise document Q&A, internal LLM safety review and voice-bot intent recognition across retrieval and interaction quality.',
+    titleZh: '企业知识检索与合规',
+    titleEn: 'Enterprise Knowledge Q&A & Safety',
+    roleZh: '文档问答与内容审核',
+    roleEn: 'Document Q&A and content review',
+    metricZh: '内测召回与问答准确率约 90% · 支撑模型备案',
+    metricEn: '~90% Internal Recall & Q&A Accuracy · Compliance',
+    summaryZh: '企业问答要从文档里找到能支撑答案的原文。语音咨询还得辨清用户要办什么，内容审核则有自己的规则。',
+    summaryEn: 'Enterprise Q&A needs passages that support its answers. Voice assistants also need to recognize what callers want, while content review has its own rules.',
     bulletsZh: [
-      '结合文档段落层级树、多路召回与动态阈值过滤，内部测试集召回率与问答准确率达约 90%。',
-      '结合向量语义匹配与规则过滤搭建内容风控体系，顺利支持内部大模型算法备案。',
-      '使用 AC 自动机与倒排索引优化关键词匹配，大幅提升多意图识别的速度与召回率。'
+      '检索时保留段落在文档里的层次并用不同线索召回，内测召回与问答准确率约 90%。',
+      '内容审核把语义判断和明确规则放在一起，支撑内部模型通过算法备案。'
     ],
     bulletsEn: [
-      'Architected enterprise RAG with hierarchical document trees and hybrid retrieval, achieving ~90% recall and accuracy.',
-      'Combined semantic vector matching and rule filters for safety compliance, supporting official model registration.',
-      'Applied Aho-Corasick automata and inverted indexes for low-latency multi-intent recognition.'
+      'Kept document structure during retrieval and blended multiple recall signals, reaching ~90% recall and Q&A accuracy in internal benchmarks.',
+      'Paired meaning-based review with explicit rules to support official model registration.'
     ]
   },
   {
     period: '2022–2024',
-    titleZh: '智能搜索与会话分析',
-    titleEn: 'Intelligent Search & Conversation Analysis',
-    roleZh: 'NLP 算法管培',
-    roleEn: 'NLP Algorithm Engineer',
-    metricZh: 'Text2SQL 模板生成 · HDBSCAN 未知问题聚类挖掘',
-    metricEn: 'Schema-Driven Text2SQL · HDBSCAN Question Discovery',
-    summaryZh: '参与智能搜索、Text2SQL 与社媒咨询会话分析，承担查询理解、相似问法聚合和未知问题发现模块。',
-    summaryEn: 'Built query understanding, Text2SQL template synthesis, and unsupervised question discovery from support conversations.',
+    titleZh: '搜索与会话分析',
+    titleEn: 'Search & Conversation Analysis',
+    roleZh: '查询理解与问题归类',
+    roleEn: 'Query understanding and question discovery',
+    metricZh: '可核对的查询模板 · 未知高频问题归集',
+    metricEn: 'Reviewable Queries · Emerging Question Discovery',
+    summaryZh: '搜索和咨询记录里，用户常用不同说法问同一件事。相近问法归在一起，也能看见知识库里缺了什么。',
+    summaryEn: 'People phrase the same question differently in search and support conversations. Grouping related questions also exposes gaps in the knowledge base.',
     bulletsZh: [
-      '基于数据库 Schema 自动生成 SQL 模板与口语化业务解释，方便非技术人员直观校验。',
-      '基于对比学习句向量与层次密度聚类（HDBSCAN），从海量咨询记录中自动挖掘高频新问题，持续沉淀知识库。'
+      '按数据库结构生成查询模板，用日常语言写清查的是什么，供业务同事核对。',
+      '从咨询记录里找出反复出现的新问题，补进问题库。'
     ],
     bulletsEn: [
-      'Generated verifiable SQL templates and plain-language explanations directly from database schemas.',
-      'Used contrastive sentence embeddings and HDBSCAN clustering to discover emerging user questions from raw chat logs.'
+      'Built query templates from the database structure and described them in plain language for colleagues to review.',
+      'Found recurring new questions in support conversations and added them to the question library.'
     ]
   }
 ];
@@ -934,12 +942,37 @@ const ABOUT_EXPERIENCES = [
 // Match the natural-height About layout in studio-b2.css.
 const ABOUT_READING_LAYOUT = '(max-width: 1040px), (orientation: portrait), (max-height: 640px)';
 
+function AboutDecisionCards({text}) {
+  return (
+    <>
+      <article className="ab-decision-card is-cobalt">
+        <span className="mono">01 · INTERACTIVE STORY (2026)</span>
+        <strong>99.6% · -76.8%</strong>
+        <h3>{text('模型写故事，代码记住分支', 'Let code remember each branch')}</h3>
+        <p>{text('代码负责记录分支状态并检查冲突，模型只取当前场景所需上下文；基准扩写交付率升至 99.6%、耗时降 76.8%，对话编辑完成度 94.25%。', 'Code tracks branch state and checks drafts for conflicts while the model gets focused context—lifting delivery to 99.6% (-76.8% latency) with 94.25% chat completion.')}</p>
+      </article>
+      <article className="ab-decision-card">
+        <span className="mono">02 · STORYBOARDS (2026)</span>
+        <strong>≈18% → 9.53%</strong>
+        <h3>{text('独立评测，断点续跑', 'Evaluate separately and resume cleanly')}</h3>
+        <p>{text('用同一组固定样例衡量改动，长任务分段保存进度；分镜问题率降至 9.53%，一次 20 集 1,621 请求实测遇错自动续跑并全部交付。', 'Use a fixed set to judge changes and save progress in stages—cutting storyboard defects to 9.53% and delivering one 20-episode, 1,621-call run despite mid-run faults.')}</p>
+      </article>
+      <article className="ab-decision-card">
+        <span className="mono">03 · SHORT DRAMA (2025–2026)</span>
+        <strong>1,285s → 24s</strong>
+        <h3>{text('跨集认人，算法兜底', 'Match across episodes, prune with structure')}</h3>
+        <p>{text('汇总各集线索将 10 集角色消歧压至 24 秒（约 54×）；片段组合检索另设计专门数据结构，获第一发明人国家授权发明专利。', 'Combined cross-episode clues to cut 10-episode matching to 24s (~54×); separately designed a retrieval structure that earned a granted invention patent.')}</p>
+      </article>
+    </>
+  );
+}
+
 function About({lang}) {
   const zh = lang === 'zh';
   const text = (chinese, english) => localized(lang, chinese, english);
   // Active prototype variant ('AV' default: Vertical Spring Accordion inside Variant A)
   const [variant, setVariant] = useState('AV');
-  // Variant A & AV: active chapter (0..4) and active experience item (0..4)
+  // Variant A & AV: active chapter (0..4) and active experience item (0..5)
   const [chapterIdx, setChapterIdx] = useState(1);
   const [expIdx, setExpIdx] = useState(0);
   // Variant B: horizontal chronology bay (0..4)
@@ -951,6 +984,7 @@ function About({lang}) {
   const aWheelLock = useRef(0);
   const drawerStack = useRef(null);
   const focusNextDrawer = useRef(false);
+  const scrollExpTabOnChange = useRef(false);
 
   const moveChapter = useCallback(next => {
     const activeDrawer = drawerStack.current?.querySelector('.ab-v-drawer.is-open');
@@ -967,18 +1001,49 @@ function About({lang}) {
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    const params = new URLSearchParams(window.location.search);
-    const v = params.get('about')?.toUpperCase();
-    if (v && ['AV', 'AC', 'A', 'B', 'C'].includes(v)) setVariant(v);
-    // If deep-linked via #storyboard-evaluation or #storyboard-recovery or #experience
-    const hash = window.location.hash;
-    if (hash.includes('storyboard')) {
-      setChapterIdx(1);
-      setExpIdx(0);
-      setBayIdx(1);
-      setPillarIdx(1);
-    }
+    const anchorTargets = {
+      '#interactive-story': {chapter: 1, exp: 0, bay: 1, pillar: 1},
+      '#storyboard-generation': {chapter: 1, exp: 1, bay: 1, pillar: 1},
+      '#storyboard-evaluation': {chapter: 1, exp: 1, bay: 1, pillar: 1},
+      '#storyboard-recovery': {chapter: 1, exp: 1, bay: 1, pillar: 1},
+      '#short-drama-identity': {chapter: 1, exp: 2, bay: 1, pillar: 1},
+      '#enterprise': {chapter: 1, exp: 4, bay: 2, pillar: 1},
+      '#experience': {chapter: 1, exp: 0, bay: 1, pillar: 1},
+      '#research': {chapter: 2, bay: 3, pillar: 2},
+      '#awards': {chapter: 3, bay: 3, pillar: 3},
+      '#questions': {chapter: 4, bay: 4, pillar: 4},
+      '#outside': {chapter: 4, bay: 4, pillar: 4}
+    };
+    const syncFromLocation = () => {
+      const params = new URLSearchParams(window.location.search);
+      const v = params.get('about')?.toUpperCase();
+      if (v && ['AV', 'AC', 'A', 'B', 'C'].includes(v)) setVariant(v);
+      const target = anchorTargets[window.location.hash];
+      if (!target) return;
+      if (target.chapter !== undefined) setChapterIdx(target.chapter);
+      if (target.exp !== undefined) {
+        scrollExpTabOnChange.current = true;
+        setExpIdx(target.exp);
+      }
+      if (target.bay !== undefined) setBayIdx(target.bay);
+      if (target.pillar !== undefined) setPillarIdx(target.pillar);
+    };
+    syncFromLocation();
+    window.addEventListener('hashchange', syncFromLocation);
+    window.addEventListener('popstate', syncFromLocation);
+    return () => {
+      window.removeEventListener('hashchange', syncFromLocation);
+      window.removeEventListener('popstate', syncFromLocation);
+    };
   }, []);
+
+  useEffect(() => {
+    if (!scrollExpTabOnChange.current) return;
+    scrollExpTabOnChange.current = false;
+    requestAnimationFrame(() => {
+      document.querySelector('.ex-about-page .ab-exp-btn.is-active')?.scrollIntoView({block: 'nearest', inline: 'nearest'});
+    });
+  }, [expIdx, chapterIdx, pillarIdx, variant]);
 
   useEffect(() => {
     const onKeyDown = e => {
@@ -1024,7 +1089,7 @@ function About({lang}) {
 
   const chaptersA = [
     {id: '01', zh: '核心判断', en: 'Decisions'},
-    {id: '02', zh: '工业界履历 (5)', en: 'Experience (5)'},
+    {id: '02', zh: '工程经历', en: 'Experience'},
     {id: '03', zh: '论文与开源', en: 'Papers & OSS'},
     {id: '04', zh: '竞赛获奖', en: 'Awards'},
     {id: '05', zh: '三问与日常', en: 'Questions'}
@@ -1032,8 +1097,8 @@ function About({lang}) {
 
   const baysB = [
     {id: '00', zh: '档案自序', en: 'Prologue'},
-    {id: '01', zh: '2025–26 漫剧短剧', en: '2025–26 Storyboard'},
-    {id: '02', zh: '2022–25 企业 RAG', en: '2022–25 Enterprise RAG'},
+    {id: '01', zh: '2025–26 Agent 与多模态', en: '2025–26 Agents & Media'},
+    {id: '02', zh: '2022–25 检索与改写', en: '2022–25 Search & Writing'},
     {id: '03', zh: '2019–23 论文竞赛', en: '2019–23 Papers & Awards'},
     {id: '04', zh: '长期母题与日常', en: 'Questions & Life'}
   ];
@@ -1046,7 +1111,7 @@ function About({lang}) {
 
   return (
     <section className={`ba-doc ex-about-page ex-fixed-viewport ex-about-mode-${variant} ba-enter`}>
-      {/* Keep full SSR record in sr-only node so all 8 timeline items & anchor IDs pass check:site 100% */}
+      {/* Keep full SSR record in sr-only node so all 9 timeline items & anchor IDs pass check:site 100% */}
       <div className="sr-only" aria-hidden="true">
         <AboutMore lang={lang} visible rewriteHref={rewriteHref} />
       </div>
@@ -1054,7 +1119,7 @@ function About({lang}) {
       {/* Clean Production Header for Curator's Dossier (Prototype switcher remains accessible only via ?about=A|AC|B|C) */}
       <header className="ex-compact-topbar ex-about-header-bar">
         <div className="ex-topbar-title">
-          <h2 className="ba-stage-title">{text('个人履历与工程档案', 'Biography & Engineering Record')}</h2>
+          <h2 className="ba-stage-title">{text('工程手记与经历', 'Engineering Notes & Experience')}</h2>
           <span className="mono ba-muted">
             0{chapterIdx + 1} / 05
           </span>
@@ -1091,7 +1156,7 @@ function About({lang}) {
           <div className="ab-identity-links mono">
             <a href="https://scholar.google.com/citations?user=q9Z8cmIAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">GOOGLE SCHOLAR ↗</a>
             <a href="https://github.com/KKenny0" target="_blank" rel="noopener noreferrer">GITHUB (23 REPOS) ↗</a>
-            <a href="/assets/files/curriculum_vitae.pdf" target="_blank" rel="noopener noreferrer">CURRICULUM VITAE PDF ↗</a>
+            <a href="/assets/files/curriculum_vitae.pdf" target="_blank" rel="noopener noreferrer">CV PDF ↗</a>
             <a href={`mailto:${site.email}`}>{site.email} ↗</a>
           </div>
         </aside>
@@ -1102,46 +1167,29 @@ function About({lang}) {
             {
               num: '01',
               titleZh: '核心工程判断',
-              titleEn: 'Core Architectural Decisions',
-              metricZh: '≈90% 召回准确率 · 24s 跨集角色消歧 · 9.53% 镜头问题率',
-              metricEn: '≈90% Recall · 24s Identity Lock · 9.53% Shot Defect Rate',
-              tag: 'ARCHITECTURAL DECISIONS',
+              titleEn: 'Engineering Judgments',
+              metricZh: '99.6% 扩写交付 · 9.53% 镜头问题率 · ≈54× 角色消歧 · 授权专利',
+              metricEn: '99.6% Delivery · 9.53% Defect Rate · ~54× Matching · Patent',
+              tag: 'ENGINEERING JUDGMENTS',
               body: (
                 <div className="ab-v-drawer-inner">
                   <div className="ab-decisions-trio">
-                    <article className="ab-decision-card">
-                      <span className="mono">01 · ENTERPRISE RAG (2024)</span>
-                      <strong>≈90% {text('召回与问答准确率', 'Recall & Q&A Accuracy')}</strong>
-                      <h3>{text('文档层级树与多路召回', 'Document Hierarchy & Hybrid Recall')}</h3>
-                      <p>{text('在企业问答中用文档段落层级树、多路召回与可配置重排序取代单一向量切片，解决跨段落上下文丢失。', 'Replaced flat chunking with hierarchical document trees and multi-path retrieval for enterprise knowledge bases.')}</p>
-                    </article>
-                    <article className="ab-decision-card">
-                      <span className="mono">02 · IDENTITY LOCK (2025–2026)</span>
-                      <strong>1,285s → 24s {text('跨集角色消歧', 'Identity Lock')}</strong>
-                      <h3>{text('多集人物一致性锚定', 'Cross-Episode Entity Alignment')}</h3>
-                      <p>{text('针对短剧与漫剧人物“忽变、认错”，构建跨集角色资产提取与特征缓存管线，10 集样本消歧耗时减少 98%。', 'Eliminated character drift across episodes via identity tracking and feature caching, cutting disambiguation time by 98%.')}</p>
-                    </article>
-                    <article className="ab-decision-card is-cobalt">
-                      <span className="mono">03 · BOUNDED RECOVERY (2026)</span>
-                      <strong>≈18% → 9.53% · 20 {text('集完赛', 'Eps Completed')}</strong>
-                      <h3>{text('独立质检门禁与有界自愈', 'Independent Grading & Bounded Recovery')}</h3>
-                      <p>{text('将分镜质检打分独立出来并设定自动纠错成本上限，配合熔断与断点恢复，保障 20 集长周期任务遇错自愈完赛。', 'Separated storyboard quality grading with cost-capped retries and circuit breaking to complete 20-episode runs.')}</p>
-                    </article>
+                    <AboutDecisionCards text={text} />
                   </div>
                 </div>
               )
             },
             {
               num: '02',
-              titleZh: '工业界履历 (5)',
-              titleEn: 'Industrial Engineering Record (5)',
-              metricZh: '2022 – 2026 · AI 漫剧自愈 / 短剧角色锁定 / 风格微调 / 企业级 RAG / 搜索',
-              metricEn: '2022 – 2026 · AI Comics / Short Drama / SFT / Enterprise RAG / Search',
-              tag: 'INDUSTRIAL RECORD',
+              titleZh: '工程经历',
+              titleEn: 'Engineering Experience',
+              metricZh: '2022–2026 · 从搜索到多分支创作',
+              metricEn: '2022–2026 · From search to branching stories',
+              tag: 'EXPERIENCE',
               body: (
                 <div className="ab-v-drawer-inner">
                   <div className="ab-exp-inspector ab-v-exp-inspector">
-                    <ul className="ab-exp-list" role="listbox" aria-label={text('五段工业界履历', 'Five industrial milestones')}>
+                    <ul className="ab-exp-list" role="listbox" aria-label={text('工程经历', 'Engineering experience')}>
                       {ABOUT_EXPERIENCES.map((item, idx) => (
                         <li key={item.period + item.titleEn}>
                           <button
@@ -1161,7 +1209,7 @@ function About({lang}) {
                     <article className="ab-exp-detail" key={activeExp.period + activeExp.titleEn} onClick={e => e.stopPropagation()}>
                       <div className="ex-placard-head-row">
                         <span className="mono ex-placard-no">
-                          MILESTONE 0{expIdx + 1} / 05 · {activeExp.period} · {zh ? activeExp.roleZh : activeExp.roleEn}
+                          MILESTONE 0{expIdx + 1} / 0{ABOUT_EXPERIENCES.length} · {activeExp.period} · {zh ? activeExp.roleZh : activeExp.roleEn}
                         </span>
                         <div className="ex-mini-stepper mono">
                           <button type="button" disabled={expIdx <= 0} onClick={() => setExpIdx(p => Math.max(0, p - 1))}>↑</button>
@@ -1379,7 +1427,7 @@ function About({lang}) {
           <div className="ab-identity-links mono">
             <a href="https://scholar.google.com/citations?user=q9Z8cmIAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">GOOGLE SCHOLAR ↗</a>
             <a href="https://github.com/KKenny0" target="_blank" rel="noopener noreferrer">GITHUB (23 REPOS) ↗</a>
-            <a href="/assets/files/curriculum_vitae.pdf" target="_blank" rel="noopener noreferrer">CURRICULUM VITAE PDF ↗</a>
+            <a href="/assets/files/curriculum_vitae.pdf" target="_blank" rel="noopener noreferrer">CV PDF ↗</a>
             <a href={`mailto:${site.email}`}>{site.email} ↗</a>
           </div>
         </aside>
@@ -1389,55 +1437,38 @@ function About({lang}) {
           {[
             {
               num: '01',
-              tag: 'ARCHITECTURAL DECISIONS',
+              tag: 'ENGINEERING JUDGMENTS',
               titleZh: '核心判断',
-              fullTitleZh: '三项核心工程判断',
+              fullTitleZh: '核心工程判断',
               titleEn: 'Decisions',
-              fullTitleEn: 'Core Architectural Decisions',
-              metric: '≈90% · 24S · 9.53%',
+              fullTitleEn: 'Engineering Judgments',
+              metric: '99.6% · 9.53% · ~54×',
               content: (
                 <div className="ab-c-body">
                   <p className="ab-ac-lead">
                     {text(
-                      '把“模型输出是否可用”从主观体感落到可测量、可熔断、有成本上限的工程环节：',
-                      'Turning volatile model outputs into measurable, circuit-broken, cost-capped engineering checkpoints:'
+                      '从写故事到剪片段，有些判断要交给可以反复核对的规则。',
+                      'From writing a story to choosing clips, some decisions need rules we can check again.'
                     )}
                   </p>
                   <div className="ab-decisions-trio ab-ac-decisions-grid">
-                    <article className="ab-decision-card">
-                      <span className="mono">01 · ENTERPRISE RAG (2024)</span>
-                      <strong>≈90% {text('召回与准确率', 'Recall & Accuracy')}</strong>
-                      <h3>{text('文档层级树与多路召回', 'Document Hierarchy & Hybrid Recall')}</h3>
-                      <p>{text('在企业问答中用文档段落层级树、多路召回与可配置重排序取代单一向量切片，解决跨段落上下文丢失。', 'Replaced flat chunking with hierarchical document trees and multi-path retrieval for enterprise knowledge bases.')}</p>
-                    </article>
-                    <article className="ab-decision-card">
-                      <span className="mono">02 · IDENTITY LOCK (2025–2026)</span>
-                      <strong>1,285s → 24s {text('角色消歧', 'Identity Lock')}</strong>
-                      <h3>{text('多集人物一致性锚定', 'Cross-Episode Entity Alignment')}</h3>
-                      <p>{text('针对短剧与漫剧人物“忽变、认错”，构建跨集角色资产提取与特征缓存管线，10 集样本消歧耗时减少 98%。', 'Eliminated character drift across episodes via identity tracking and feature caching, cutting disambiguation time by 98%.')}</p>
-                    </article>
-                    <article className="ab-decision-card is-cobalt">
-                      <span className="mono">03 · BOUNDED RECOVERY (2026)</span>
-                      <strong>≈18% → 9.53% · 20 {text('集完赛', 'Eps Completed')}</strong>
-                      <h3>{text('独立质检门禁与有界自愈', 'Independent Grading & Bounded Recovery')}</h3>
-                      <p>{text('将分镜质检打分独立出来并设定自动纠错成本上限，配合熔断与断点恢复，保障 20 集长周期任务遇错自愈完赛。', 'Separated storyboard quality grading with cost-capped retries and circuit breaking to complete 20-episode runs.')}</p>
-                    </article>
+                    <AboutDecisionCards text={text} />
                   </div>
                 </div>
               )
             },
             {
               num: '02',
-              tag: 'INDUSTRIAL RECORD (2022–2026)',
-              titleZh: '工业界履历',
-              fullTitleZh: '五段核心工业界履历',
+              tag: 'EXPERIENCE (2022–2026)',
+              titleZh: '工程经历',
+              fullTitleZh: '从搜索到多分支创作',
               titleEn: 'Experience',
-              fullTitleEn: 'Five Industrial Engineering Milestones',
-              metric: '5 MILESTONES · 20 EPS',
+              fullTitleEn: 'From Search to Branching Stories',
+              metric: '2022–2026',
               content: (
                 <div className="ab-c-body">
                   <div className="ab-exp-inspector ab-ac-exp-inspector">
-                    <ul className="ab-exp-list" role="listbox" aria-label={text('五段工业界履历', 'Five industrial milestones')}>
+                    <ul className="ab-exp-list" role="listbox" aria-label={text('工程经历', 'Engineering experience')}>
                       {ABOUT_EXPERIENCES.map((item, idx) => (
                         <li key={item.period + item.titleEn}>
                           <button
@@ -1457,7 +1488,7 @@ function About({lang}) {
                     <article className="ab-exp-detail" key={activeExp.period + activeExp.titleEn} onClick={e => e.stopPropagation()}>
                       <div className="ex-placard-head-row">
                         <span className="mono ex-placard-no">
-                          MILESTONE 0{expIdx + 1} / 05 · {activeExp.period} · {zh ? activeExp.roleZh : activeExp.roleEn}
+                          MILESTONE 0{expIdx + 1} / 0{ABOUT_EXPERIENCES.length} · {activeExp.period} · {zh ? activeExp.roleZh : activeExp.roleEn}
                         </span>
                         <div className="ex-mini-stepper mono">
                           <button type="button" disabled={expIdx <= 0} onClick={() => setExpIdx(p => Math.max(0, p - 1))}>↑</button>
@@ -1675,7 +1706,7 @@ function About({lang}) {
           <div className="ab-identity-links mono">
             <a href="https://scholar.google.com/citations?user=q9Z8cmIAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">GOOGLE SCHOLAR ↗</a>
             <a href="https://github.com/KKenny0" target="_blank" rel="noopener noreferrer">GITHUB (23 REPOS) ↗</a>
-            <a href="/assets/files/curriculum_vitae.pdf" target="_blank" rel="noopener noreferrer">CURRICULUM VITAE PDF ↗</a>
+            <a href="/assets/files/curriculum_vitae.pdf" target="_blank" rel="noopener noreferrer">CV PDF ↗</a>
             <a href={`mailto:${site.email}`}>{site.email} ↗</a>
           </div>
         </aside>
@@ -1717,35 +1748,18 @@ function About({lang}) {
           {/* CHAPTER 01: CORE ENGINEERING DECISIONS */}
           <div className="ab-chapter-panel" hidden={chapterIdx !== 0}>
             <div className="ab-panel-head">
-              <span className="mono ex-placard-no">CHAPTER 01 / 05 · ARCHITECTURAL DECISIONS</span>
-              <h2>{text('把“模型输出是否可用”落到可核验的工程环节', 'Turning Volatile Model Outputs into Verifiable Checkpoints')}</h2>
+              <span className="mono ex-placard-no">CHAPTER 01 / 05 · ENGINEERING</span>
+              <h2>{text('核心工程判断', 'Engineering Judgments')}</h2>
             </div>
             <div className="ab-decisions-trio">
-              <article className="ab-decision-card">
-                <span className="mono">01 · ENTERPRISE RAG (2024)</span>
-                <strong>≈90% {text('召回与问答准确率', 'Recall & Q&A Accuracy')}</strong>
-                <h3>{text('文档层级树与多路召回', 'Document Hierarchy & Hybrid Recall')}</h3>
-                <p>{text('在企业问答中用文档段落层级树、多路召回与可配置重排序取代单一向量切片，解决跨段落上下文丢失。', 'Replaced flat chunking with hierarchical document trees and multi-path retrieval for enterprise knowledge bases.')}</p>
-              </article>
-              <article className="ab-decision-card">
-                <span className="mono">02 · IDENTITY LOCK (2025–2026)</span>
-                <strong>1,285s → 24s {text('跨集角色消歧', 'Identity Lock')}</strong>
-                <h3>{text('多集人物一致性锚定', 'Cross-Episode Entity Alignment')}</h3>
-                <p>{text('针对短剧与漫剧人物“忽变、认错”，构建跨集角色资产提取与特征缓存管线，10 集样本消歧耗时减少 98%。', 'Eliminated character drift across episodes via identity tracking and feature caching, cutting disambiguation time by 98%.')}</p>
-              </article>
-              <article className="ab-decision-card is-cobalt">
-                <span className="mono">03 · BOUNDED RECOVERY (2026)</span>
-                <strong>≈18% → 9.53% · 20 {text('集完赛', 'Eps Completed')}</strong>
-                <h3>{text('独立质检门禁与有界自愈', 'Independent Grading & Bounded Recovery')}</h3>
-                <p>{text('将分镜质检打分独立出来并设定自动纠错成本上限，配合熔断与断点恢复，保障 20 集长周期任务遇错自愈完赛。', 'Separated storyboard quality grading with cost-capped retries and circuit breaking to complete 20-episode runs.')}</p>
-              </article>
+              <AboutDecisionCards text={text} />
             </div>
           </div>
 
           {/* CHAPTER 02: INTERACTIVE MASTER-DETAIL EXPERIENCE INSPECTOR */}
           <div className="ab-chapter-panel" hidden={chapterIdx !== 1}>
             <div className="ab-exp-inspector">
-              <ul className="ab-exp-list" role="listbox" aria-label={text('五段工业界履历', 'Five industrial milestones')}>
+              <ul className="ab-exp-list" role="listbox" aria-label={text('工程经历', 'Engineering experience')}>
                 {ABOUT_EXPERIENCES.map((item, idx) => (
                   <li key={item.period + item.titleEn}>
                     <button
@@ -1765,7 +1779,7 @@ function About({lang}) {
               <article className="ab-exp-detail" key={activeExp.period + activeExp.titleEn}>
                 <div className="ex-placard-head-row">
                   <span className="mono ex-placard-no">
-                    MILESTONE 0{expIdx + 1} / 05 · {activeExp.period} · {zh ? activeExp.roleZh : activeExp.roleEn}
+                    MILESTONE 0{expIdx + 1} / 0{ABOUT_EXPERIENCES.length} · {activeExp.period} · {zh ? activeExp.roleZh : activeExp.roleEn}
                   </span>
                   <div className="ex-mini-stepper mono">
                     <button type="button" disabled={expIdx <= 0} onClick={() => setExpIdx(p => Math.max(0, p - 1))}>↑</button>
@@ -1945,8 +1959,8 @@ function About({lang}) {
                   <p className="ex-placard-medium mono">AI SYSTEMS ENGINEER · 2022 – 2026</p>
                   <p className="ex-placard-note">
                     {text(
-                      '从智能搜索、企业级 RAG，到短剧跨集角色锁定与 20 集 AI 漫剧长任务自愈系统。向右滑动检视完整编年档案。',
-                      'From intelligent search and enterprise RAG to cross-episode identity lock and 20-episode autonomous storyboard recovery.'
+                      '早些时候做搜索和问答，关心怎么找到对的依据。后来做故事和分镜，同一个问题变成了怎么让前后几幕接得上。',
+                      'Search and Q&A began with finding the right evidence. In stories and storyboards, the same question became how to make one scene fit the next.'
                     )}
                   </p>
                   <div className="ex-placard-links mono">
@@ -1959,86 +1973,63 @@ function About({lang}) {
               </div>
             </article>
 
-            {/* BAY 01: 2025–2026 STORYBOARD & IDENTITY LOCK */}
+            {/* BAY 01: 2025–2026 CREATIVE SYSTEMS */}
             <article className={`ab-bay ${bayIdx === 1 ? 'is-active' : ''}`} style={{'--bay-offset': 1 - bayIdx}} onClick={() => setBayIdx(1)}>
               <div className="ab-bay-inner">
                 <div className="ab-wall-canvas">
                   <div className="ab-parallax-inner ex-specimen-board">
-                    <div className="ex-specimen-grid">
-                      <div className="ex-specimen-cell is-cobalt">
-                        <span className="mono">2026 · STORYBOARD QUALITY GATE</span>
-                        <strong>≈18% → 9.53%</strong>
-                        <small className="mono">{text('固定评测集镜头动作过载与景别问题率', 'Fixed-Set Shot Defect Rate (-47%)')}</small>
-                      </div>
-                      <div className="ex-specimen-cell is-cobalt">
-                        <span className="mono">2026 · BOUNDED RECOVERY</span>
-                        <strong>{text('20 集连续自愈完赛', '20 Episodes Completed')}</strong>
-                        <small className="mono">{text('熔断、动态并发与断点自动恢复', 'Autonomous Checkpoint Recovery')}</small>
-                      </div>
-                      <div className="ex-specimen-cell">
-                        <span className="mono">2025–2026 · IDENTITY LOCK</span>
-                        <strong>1,285s → 24s</strong>
-                        <small className="mono">{text('10 集短剧跨集角色消歧（耗时减少 98%）', '10-Ep Character Disambiguation (-98%)')}</small>
-                      </div>
-                      <div className="ex-specimen-cell">
-                        <span className="mono">2025–2026 · ORCHESTRATION</span>
-                        <strong>23 min → 5 min</strong>
-                        <small className="mono">{text('多集理解与高光剪辑并发调度耗时', 'Multi-Episode Understanding Pipeline')}</small>
-                      </div>
-                    </div>
+                    <EngineeringSpecimenGrid text={text} />
                   </div>
                 </div>
                 <aside className="ex-placard">
                   <span className="mono ex-placard-no">CHRONOLOGY 01 / 04 · 2025 – 2026</span>
-                  <h2 className="ex-placard-title">{text('AI 漫剧生成与短剧身份锁定', 'AI Storyboards & Identity Lock')}</h2>
-                  <p className="ex-placard-medium mono">TECHNICAL LEAD &amp; WORKSTREAM LEAD</p>
+                  <h2 className="ex-placard-title">{text('故事分岔，镜头衔接', 'Branches and Sequences')}</h2>
                   <p className="ex-placard-note">
                     {text(
-                      '统筹漫剧端到端架构与独立质检门禁，设定纠错成本上限；主导多集短剧人物一致性对齐与高并发特征缓存。',
-                      'Led end-to-end storyboard architecture, independent grading and bounded recovery, alongside cross-episode character alignment.'
+                      '写互动剧时，分支越多，越需要记清每条里发生过什么。做分镜和短剧剪辑时，同样得认出跨集的角色，还要能单独重做一个接不上的镜头。',
+                      'As a story branches, each version needs a clear record of what happened. Storyboards and short-drama edits call for the same care in recognizing a character across episodes and reworking a shot that does not fit.'
                     )}
                   </p>
                 </aside>
               </div>
             </article>
 
-            {/* BAY 02: 2022–2025 ENTERPRISE RAG, SFT & SEARCH */}
+            {/* BAY 02: 2022–2025 SEARCH, REVIEW & WRITING */}
             <article className={`ab-bay ${bayIdx === 2 ? 'is-active' : ''}`} style={{'--bay-offset': 2 - bayIdx}} onClick={() => setBayIdx(2)}>
               <div className="ab-bay-inner">
                 <div className="ab-wall-canvas">
                   <div className="ab-parallax-inner ex-specimen-board">
                     <div className="ex-specimen-grid">
                       <div className="ex-specimen-cell">
-                        <span className="mono">2025 · STYLIZED COPYWRITING SFT</span>
-                        <strong>Qwen2.5-7B · 5 Styles</strong>
-                        <small className="mono">{text('结构化风格约束微调与多维自动评测', 'Structured Style SFT & Auto-Evals')}</small>
+                        <span className="mono">2025 · COPYWRITING</span>
+                        <strong>{text('风格与原意', 'Style & Meaning')}</strong>
+                        <small className="mono">{text('用样例教模型换一种说法，检查意思是否保留', 'Teach a different voice through examples and check that the meaning holds.')}</small>
                       </div>
                       <div className="ex-specimen-cell is-cobalt">
-                        <span className="mono">2024 · ENTERPRISE RAG</span>
-                        <strong>≈90% {text('召回与准确率', 'Recall & Accuracy')}</strong>
-                        <small className="mono">{text('文档段落层级树 + 多路混合召回', 'Hierarchical Document Trees & Hybrid Recall')}</small>
+                        <span className="mono">2024 · DOCUMENT Q&amp;A</span>
+                        <strong>{text('问答与依据', 'Grounded Q&A')}</strong>
+                        <small className="mono">{text('从文档中找到能支撑答案的段落', 'Find the passages that support an answer.')}</small>
                       </div>
                       <div className="ex-specimen-cell">
                         <span className="mono">2024 · SAFETY &amp; INTENT</span>
-                        <strong>AC Automata + Vector</strong>
-                        <small className="mono">{text('支持大模型算法备案与低延迟多意图识别', 'Safety Compliance & Fast Intent Matching')}</small>
+                        <strong>{text('内容审核', 'Content Review')}</strong>
+                        <small className="mono">{text('结合语义和明确规则判断内容是否越界', 'Use meaning and explicit rules to judge what crosses a boundary.')}</small>
                       </div>
                       <div className="ex-specimen-cell">
-                        <span className="mono">2022–2024 · SEARCH &amp; TEXT2SQL</span>
-                        <strong>Schema → SQL + HDBSCAN</strong>
-                        <small className="mono">{text('自然语言校验模板与海量会话新问题挖掘', 'Explainable Text2SQL & Topic Discovery')}</small>
+                        <span className="mono">2022–2024 · SEARCH &amp; CONVERSATION</span>
+                        <strong>{text('理解问法', 'Query & Intent')}</strong>
+                        <small className="mono">{text('找出不同说法背后的同一个问题', 'Find the same question behind different ways of asking.')}</small>
                       </div>
                     </div>
                   </div>
                 </div>
                 <aside className="ex-placard">
                   <span className="mono ex-placard-no">CHRONOLOGY 02 / 04 · 2022 – 2025</span>
-                  <h2 className="ex-placard-title">{text('企业级 RAG、模型微调与搜索', 'Enterprise RAG, SFT & Search')}</h2>
-                  <p className="ex-placard-medium mono">CORE ALGORITHM ENGINEER</p>
+                  <h2 className="ex-placard-title">{text('从问法找回原意', 'What the Words Mean')}</h2>
                   <p className="ex-placard-note">
                     {text(
-                      '围绕企业知识库检索准确率、数字人带货风格化微调与会话未知问题聚类，构建高可靠的数据与检索底座。',
-                      'Built high-reliability retrieval, stylized SFT and unsupervised conversation discovery pipelines.'
+                      '用不同的话问同一件事，搜索得认得出来。换一种语气介绍同一件商品，改写也得留住原意。',
+                      'Search has to recognize the same question in different words. Rewriting a product description in a different voice should keep its original meaning.'
                     )}
                   </p>
                 </aside>
@@ -2187,10 +2178,10 @@ function About({lang}) {
           },
           {
             num: '02',
-            tag: 'INDUSTRIAL RECORD',
-            titleZh: '五段核心工程履历',
-            titleEn: 'Five Engineering Milestones',
-            metric: '≈18% → 9.53% · 20 EPS',
+            tag: 'EXPERIENCE',
+            titleZh: '六段工程经历',
+            titleEn: 'Six Engineering Milestones',
+            metric: text('从搜索到多分支创作', 'FROM SEARCH TO BRANCHING STORIES'),
             content: (
               <div className="ab-c-body">
                 <div className="ab-c-exp-grid">

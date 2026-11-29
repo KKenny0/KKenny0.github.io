@@ -19,7 +19,7 @@ const ROOM_LIST = [
   {id: '01', lens: 'ai', titleZh: 'VideoWipe', titleEn: 'VideoWipe'},
   {id: '02', lens: 'taste', titleZh: 'Kami Reader', titleEn: 'Kami Reader'},
   {id: '03', lens: 'taste', titleZh: 'Card-Skill', titleEn: 'Card-Skill'},
-  {id: '04', lens: 'execution', titleZh: '系统工程交付', titleEn: 'Engineering'},
+  {id: '04', lens: 'execution', titleZh: '系统工程', titleEn: 'Engineering'},
   {id: '05', lens: 'online', titleZh: '研究与观察文献', titleEn: 'Manuscripts'}
 ];
 
@@ -32,6 +32,33 @@ function rubberband(overshoot, dimension, constant = 0.55) {
 // Apple WWDC 2018 momentum projection
 function projectMomentum(initialVelocity, decelerationRate = 0.994) {
   return ((initialVelocity / 1000) * decelerationRate) / (1 - decelerationRate);
+}
+
+export function EngineeringSpecimenGrid({text}) {
+  return (
+    <div className="ex-specimen-grid">
+      <div className="ex-specimen-cell is-cobalt">
+        <span className="mono">01 · AGENT SYSTEMS</span>
+        <strong>99.6% · -76.8%</strong>
+        <small className="mono">{text('互动剧分支扩写交付率与耗时降幅', 'Branching story delivery & latency cut')}</small>
+      </div>
+      <div className="ex-specimen-cell">
+        <span className="mono">02 · EVALUATION &amp; GATES</span>
+        <strong>≈18% → 9.53%</strong>
+        <small className="mono">{text('固定样例集分镜问题率', 'Fixed-set storyboard defect rate')}</small>
+      </div>
+      <div className="ex-specimen-cell">
+        <span className="mono">03 · LONG-RUN RECOVERY</span>
+        <strong>{text('20 集 · 1,621 请求', '20 Eps · 1,621 Calls')}</strong>
+        <small className="mono">{text('单次长任务遇错自动续跑并全部交付', 'One long run recovered mid-run faults to finish')}</small>
+      </div>
+      <div className="ex-specimen-cell">
+        <span className="mono">04 · IDENTITY &amp; PATENT</span>
+        <strong>1,285s → 24s</strong>
+        <small className="mono">{text('跨集角色消歧（≈54×）· 另有片段检索授权专利', 'Cross-episode matching (~54×) · Granted retrieval patent')}</small>
+      </div>
+    </div>
+  );
 }
 
 export default function StudioHome({lang}) {
@@ -407,12 +434,12 @@ export default function StudioHome({lang}) {
 
               <button type="button" className={`ab-sheet-card ${roomIdx === 4 ? 'is-current' : ''}`} onClick={() => goToRoom(4)}>
                 <div className="ab-sheet-thumb ab-sheet-typo">
-                  <strong>≈18% → 9.53%</strong>
-                  <small className="mono">20 EPS RECOVERY</small>
+                  <strong>99.6% · ≈54×</strong>
+                  <small className="mono">{text('扩写交付率 · 角色消歧提速', 'STORY DELIVERY · IDENTITY SPEEDUP')}</small>
                 </div>
                 <div className="ab-sheet-meta mono">
                   <span>04</span>
-                  <strong>{text('系统工程交付', 'Engineering')}</strong>
+                  <strong>{text('系统工程', 'Engineering')}</strong>
                 </div>
               </button>
 
@@ -688,34 +715,13 @@ export default function StudioHome({lang}) {
             </article>
 
             {/* ----------------------------------------------------------------
-             * BAY 04: 20-EPISODE AUTONOMOUS RECOVERY & KOTAEMON
+             * BAY 04: AI SYSTEMS ARCHITECTURE, EVALS, RECOVERY & PATENT
              * ---------------------------------------------------------------- */}
             <article {...roomPanel(4)}>
               <div className="ab-bay-inner" inert={roomIdx === 4 ? undefined : ''}>
                 <div className="ab-wall-canvas">
                   <div className="ab-parallax-inner ex-specimen-board">
-                    <div className="ex-specimen-grid">
-                      <div className="ex-specimen-cell">
-                        <span className="mono">01 · SCRIPT-WEAVER</span>
-                        <strong>{text('故事构想与结构化分场', 'Structured Scene Scripts')}</strong>
-                        <small className="mono">★ {metrics['KKenny0/script-weaver']?.stars ?? scriptWeaver.stars} STARS</small>
-                      </div>
-                      <div className="ex-specimen-cell">
-                        <span className="mono">02 · IDENTITY LOCK</span>
-                        <strong>1,285s → 24s</strong>
-                        <small className="mono">{text('10 集跨集角色消歧耗时', '10-Ep Character Alignment')}</small>
-                      </div>
-                      <div className="ex-specimen-cell">
-                        <span className="mono">03 · QUALITY GATE</span>
-                        <strong>≈18% → 9.53%</strong>
-                        <small className="mono">{text('多镜头动作过载与景别问题率', 'Shot-Scale Defect Rate')}</small>
-                      </div>
-                      <div className="ex-specimen-cell is-cobalt">
-                        <span className="mono">04 · BOUNDED RECOVERY</span>
-                        <strong>{text('20 集连续自愈完赛', '20 Episodes Completed')}</strong>
-                        <small className="mono">{text('熔断与有界重试自动恢复', 'Autonomous Checkpoint Recovery')}</small>
-                      </div>
-                    </div>
+                    <EngineeringSpecimenGrid text={text} />
                     <div className="ex-specimen-footer mono">
                       <span>
                         UPSTREAM OSS · Kotaemon ★ {(metrics['Cinnamon/kotaemon']?.stars ?? 25909).toLocaleString('en-US')}
@@ -735,21 +741,20 @@ export default function StudioHome({lang}) {
                   </div>
                 </div>
                 <aside className="ex-placard">
-                  <span className="mono ex-placard-no">EXHIBIT 04 / 05 · ENGINEERING CAPABILITY</span>
-                  <h2 className="ex-placard-title">{text('复杂 AI 系统工程与交付', 'AI Systems & Delivery')}</h2>
-                  <p className="ex-placard-medium mono">CAPABILITY · ARCHITECTURE, EVALS &amp; PRODUCTION</p>
+                  <span className="mono ex-placard-no">EXHIBIT 04 / 05 · ENGINEERING</span>
+                  <h2 className="ex-placard-title">{text('系统与工程判断', 'Systems & Craft')}</h2>
                   <p className="ex-placard-note">
                     {text(
-                      '擅长把不稳定的前沿模型能力转化为可闭环、可验收的生产级系统。覆盖多智能体编排、检索与上下文架构、自动化评测门禁及长周期容错调度，并持续向头部开源社区贡献核心模块。',
-                      'Translating volatile model capabilities into verifiable production systems: multi-agent orchestration, retrieval and context architecture, automated evaluation gates, and upstream open-source contributions.'
+                      '故事可以分岔，同一条分支里的角色和事件得前后说得通。做这类系统时，我常回到几个问题。什么可以交给模型，什么要由代码记住，任务中断了从哪里接上？',
+                      'A story can branch, and each version still needs a past that holds together. I return to that question when deciding what a model can write, what the code should keep track of, and where work can pick up after a failure.'
                     )}
                   </p>
                   <div className="ex-placard-links mono">
                     <SceneLink route={{view: 'lens', arg: 'execution'}} lang={lang}>
-                      {text('查看工程实践档案 →', 'EXECUTION DOSSIER →')}
+                      {text('工程手记 →', 'EXECUTION DOSSIER →')}
                     </SceneLink>
                     <SceneLink route={{view: 'about'}} lang={lang}>
-                      {text('完整工程履历 →', 'ENGINEERING BIO →')}
+                      {text('工程经历 →', 'ENGINEERING BIO →')}
                     </SceneLink>
                     <a href={scriptWeaver.url} target="_blank" rel="noopener noreferrer">
                       SCRIPT-WEAVER ↗

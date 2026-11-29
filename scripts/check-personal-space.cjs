@@ -199,15 +199,9 @@ for(const prefix of ['', 'zh/']){
     assert.ok(html.includes(project.url));
   }
   const about=readFileSync(path.join(output,prefix,'about/index.html'),'utf8');
-  for(const section of ['experience','research','awards','questions','outside','enterprise'])assert.ok(about.includes(`id="${section}"`));
-  assert.equal((about.match(/class="timeline(?: cail-entry)?"/g)||[]).length,8);
-  for(const fact of ['9.53%','Qwen2.5-7B','90%','conference.jpg','q9Z8cmIAAAAJ']){
-    // Scholar remains available in the professional links; numerical claims stay qualified in content.
-    if(fact==='q9Z8cmIAAAAJ')continue;
-    assert.ok(about.includes(fact),fact);
-  }
-  assert.match(about,/1,?285/);
-  assert.ok(about.includes('self-profo'));
+  for(const section of ['experience','research','awards','questions','outside','enterprise','interactive-story','storyboard-generation','short-drama-identity'])assert.ok(about.includes(`id="${section}"`),section);
+  assert.equal((about.match(/class="timeline(?: cail-entry)?"/g)||[]).length,9);
+  for(const asset of ['conference.jpg','self-profo','curriculum_vitae.pdf'])assert.ok(about.includes(asset),asset);
 }
 
 // Every generated local link and asset must work on GitHub Pages without a rewrite server.
@@ -279,7 +273,7 @@ for(const locale of ['en','zh']){
   assert.match(read('work/weave'),/\/projects\/weave\/\?from=work/);
   assert.match(read('lens/ai'),/\/notes\/\?from=ai&amp;topic=ai/);
   assert.match(read('lens/online'),/\/notes\/\?from=online"/);
-  for(const anchor of ['storyboard-evaluation','storyboard-recovery']){
+  for(const anchor of ['interactive-story','storyboard-evaluation','storyboard-recovery','short-drama-identity']){
     assert.match(read('lens/execution'),new RegExp(`\#${anchor}`));
     assert.ok(read('about').includes(`id="${anchor}"`));
   }
