@@ -1,0 +1,118 @@
+.echo-marks,
+.echo-sleeve,
+.echo-slip,
+.echo-practice {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  transform-origin: top left;
+  image-rendering: pixelated;
+}
+
+.echo-marks {
+  inset: 0;
+  z-index: 1;
+}
+
+.echo-ribbon {
+  position: absolute;
+  top: calc(100% - 2px);
+  left: 22%;
+  width: 5px;
+  background: linear-gradient(90deg, #702921 1px, #db5736 1px 3px, #a23624 3px);
+  border-top: 1px solid #ffcb77;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 60% 76%, 40% 76%, 0 100%);
+}
+
+.echo-tab {
+  position: absolute;
+  right: -4px;
+  width: 7px;
+  height: 4px;
+  box-shadow: inset 2px 0 #67321e55, inset 0 1px #fff6c988, 1px 1px #442318;
+}
+
+.spine .echo-tab {
+  right: -2px;
+  width: 5px;
+}
+
+.deskBook .echo-tab {
+  height: 2px;
+}
+
+.echo-sleeve {
+  left: 1160px;
+  top: 240px;
+  width: 31px;
+  height: 31px;
+  transform: skewY(5deg) scale(.8);
+  background-size: cover;
+  outline: 1px solid #3b2018;
+  box-shadow: inset 1px 1px #ffecb496, inset -2px 0 #260f154d,
+    1px 2px #bf8452, 3px 4px 2px #3e1c1699;
+}
+
+.echo-sleeve::before {
+  content: "";
+  position: absolute;
+  right: -15px;
+  top: 1px;
+  width: 15px;
+  height: 29px;
+  background: radial-gradient(circle at left, #fff0b5 1px, var(--label) 1px 5px,
+    #201a22 5px 8px, #51404a 8px 9px, #211e26 9px 12px, #483e46 12px 13px, #17131a 13px);
+  clip-path: polygon(0 0, 40% 0, 40% 7%, 66% 7%, 66% 17%, 86% 17%, 86% 30%,
+    100% 30%, 100% 70%, 86% 70%, 86% 83%, 66% 83%, 66% 93%, 40% 93%, 40% 100%, 0 100%);
+}
+
+.echo-slip {
+  left: 489px;
+  top: 644px;
+  transform: matrix(1, .09, -.72, 1, 0, 0);
+  width: 19px;
+  color: #fff4ca;
+  font: bold 10px/13px monospace;
+  text-align: center;
+  box-shadow: inset 0 1px #fff0bf75, 1px 1px #642914, 2px 2px #5f31144a;
+}
+
+.echo-slip::before,
+.echo-practice::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 3px;
+  width: 6px;
+  height: 4px;
+  background: #dea34c;
+  box-shadow: inset 1px 1px #fff2ad, 1px 1px #65351b;
+}
+
+.echo-practice {
+  left: 986px;
+  top: 530px;
+  transform: skewY(9deg);
+  padding: 2px 3px 3px;
+  background: #ffeabd;
+  box-shadow: inset 0 -2px #d8ae78, 1px 1px #683819, 2px 3px #39201966;
+}
+
+.echo-practice:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(7, 4px);
+  gap: 1px;
+}
+
+.echo-heading {
+  grid-column: 1 / -1;
+  color: #185850;
+  text-align: center;
+  font: bold 8px/9px system-ui;
+}
+
+.echo-day {
+  height: 4px;
+  background: #d8c5a4;
+  box-shadow: inset 0 -1px #72391940;
+}

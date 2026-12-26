@@ -1,10 +1,41 @@
 import { palette, skyline } from "./horizon.js";
+import { ending as storyEnding, endings } from "./harbor.js";
 
 const bayer = [0, 2, 3, 1];
 const width = 320;
 const height = 180;
 const sinX17 = Float32Array.from({ length: width }, (_, x) => Math.sin(x * 0.17) * 1.4);
 const threshX = new Float32Array(width);
+
+function drawPier(ctx) {
+  ctx.fillStyle = "#583c37";
+  for (let x = 142; x <= 169; x += 9) ctx.fillRect(x, 89, 2, 10);
+  ctx.fillRect(140, 93, 33, 2);
+  ctx.fillStyle = "#efbb7d";
+  ctx.fillRect(140, 92, 33, 1);
+  for (let x = 142; x <= 169; x += 9) ctx.fillRect(x, 89, 2, 1);
+}
+
+function drawRoute(ctx) {
+  const ports = [[64, 115], [93, 91], [127, 100], [158, 82], [184, 78]];
+  ctx.save();
+  ctx.beginPath();
+  for (const [x, y] of ports) ctx.lineTo(x, y);
+  ctx.strokeStyle = "#174468";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+  ctx.setLineDash([4, 3]);
+  ctx.strokeStyle = "#ffe5a3";
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+  for (const [x, y] of ports) {
+    ctx.fillStyle = "#fff3c7";
+    ctx.fillRect(x - 2, y - 2, 5, 5);
+    ctx.fillStyle = "#bb4729";
+    ctx.fillRect(x - 1, y - 1, 3, 3);
+  }
+  ctx.restore();
+}
 
 function loadLayer(name) {
   const image = new Image();
@@ -24,6 +55,8 @@ export function coast(world, reduced, refresh) {
   const tile = document.createElement("canvas");
   tile.width = width;
   tile.height = height;
+  tile.id = "bay-view";
+  document.querySelector("main").append(tile);
   const sea = tile.getContext("2d", { willReadFrequently: true });
   const output = sea.createImageData(width, height);
   const colors = new Uint32Array(output.data.buffer);
@@ -70,9 +103,14 @@ export function coast(world, reduced, refresh) {
     .catch((error) => console.warn("海景载入失败", error));
 
   let lastTick = -1;
+  let lastEnding;
+  new MutationObserver(refresh).observe(world, {
+    attributes: true,
+    attributeFilter: ["data-ending"],
+  });
   let offset = 0;
   let offscreenTicks = 0;
-  function render(t, tick, sky) {
+  function render(t, tick, sky, ending) {
     colors.set(base);
     const foamColor = base[55 * width + 82];
     for (let x = 153; x < width - 3; x++) {
@@ -100,7 +138,7 @@ export function coast(world, reduced, refresh) {
       }
     }
     sea.putImageData(output, 0, 0);
-    skyline(sea, t, tick, offset, sky);
+    skyline(sea, t, tick, offset, sky, ending);
     const twilight = sky.evening ? 1 : 0;
     const reflections = [
       `rgb(255 ${246 - 49 * twilight} ${207 - 48 * twilight})`,
@@ -142,11 +180,16 @@ export function coast(world, reduced, refresh) {
         }
       }
     }
-    const x = 64 + Math.round(29 * Math.sin(tick / 151));
-    const y = 115 + Math.round(Math.sin(tick * .22) * sky.wind);
+    const docked = ending === endings.dock;
+    const charted = ending === endings.chart;
+    if (docked) drawPier(sea);
+    if (charted) drawRoute(sea);
+    const anchored = docked || charted;
+    const x = docked ? 139 : charted ? 64 : 64 + Math.round(29 * Math.sin(tick / 151));
+    const y = (docked ? 96 : 115) + Math.round(Math.sin(tick * .22) * sky.wind);
     const direction = Math.sign(Math.cos(tick / 151));
     sea.fillStyle = `rgb(162 ${219 - twilight * 61} 223)`;
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; !anchored && i < 5; i++) {
       const age = (tick + i * 5) % 25;
       const trail = 64 + Math.round(29 * Math.sin((tick - age) / 151)) - direction * (4 + i * 3);
       sea.globalAlpha = (1 - age / 25) * (sky.mist ? .32 : .7);
@@ -155,7 +198,7 @@ export function coast(world, reduced, refresh) {
     }
     sea.globalAlpha = sky.mist ? .5 : 1;
     sea.fillRect(x - 9, y + 2, 15, 1);
-    sea.fillStyle = "#663d33";
+    sea.fillStyle = docked ? "#fff3d7" : "#663d33";
     sea.fillRect(x - 6, y, 12, 2);
     sea.fillStyle = sky.night ? "#b2c3e0" : "#fff6df";
     for (let row = 0; row < 13; row++) {
@@ -167,7 +210,28 @@ export function coast(world, reduced, refresh) {
     sea.fillStyle = "#abd5dd";
     sea.fillRect(x - 4, y + 4, 6, 1);
     sea.fillRect(x - 1 + Math.round(Math.sin(tick * 0.5)), y + 6, 3, 1);
-    if (sky.evening) {
+    if (ending === endings.reply) {
+      const pulse = tick % 54;
+      const bright = reduced.matches || (pulse < 24 && pulse % 8 < 4);
+      sea.globalAlpha = bright ? .78 : .35;
+      sea.fillStyle = "#ffac32";
+      sea.fillRect(x - 4, y - 19, 9, 9);
+      sea.fillRect(x - 3, y + 4, 7, 1);
+      sea.fillRect(x - 2, y + 7, 4, 1);
+      sea.globalAlpha = 1;
+      sea.fillStyle = "#fffbc2";
+      sea.fillRect(x - 1, y - 16, 3, 3);
+      if (bright) {
+        sea.fillRect(x - 6, y - 15, 13, 1);
+        sea.fillRect(x, y - 21, 1, 13);
+      }
+    } else if (ending === endings.beacon) {
+      sea.fillStyle = "#fc9e3c";
+      sea.fillRect(x - 2, y - 17, 5, 5);
+      sea.fillStyle = "#fffac1";
+      sea.fillRect(x - 1, y - 16, 3, 3);
+      sea.fillRect(x - 2, y + 5, 4, 1);
+    } else if (sky.evening) {
       sea.fillStyle = "#ffcd66";
       sea.fillRect(x, y - 15, 1, 2);
       sea.fillRect(x + 2, y + 4, 2, 1);
@@ -177,6 +241,8 @@ export function coast(world, reduced, refresh) {
 
   return function draw(t, sky) {
     if (!aperture) return;
+    const mode = document.body.dataset.visit;
+    const ending = mode === "film" || mode === "sunset" ? null : storyEnding;
     if (sky.period === "dusk") ensureSunset();
     const room = Number(world.dataset.room) || 0;
     const tick = Math.floor((t * 7) / 10);
@@ -199,7 +265,7 @@ export function coast(world, reduced, refresh) {
       blendFrames = !appearance || reduced.matches || world.parentElement.classList.contains("shelf") ? 1 : 10;
       appearance = key;
     }
-    if (!advance && next === offset && !blendFrames) return;
+    if (!advance && next === offset && !blendFrames && lastEnding === ending) return;
     if (blendFrames) {
       if (blendFrames === 1 || reduced.matches) {
         mixed.set(nextColors);
@@ -210,7 +276,8 @@ export function coast(world, reduced, refresh) {
       }
     }
     offset = next;
-    render(t, tick, sky);
+    render(t, tick, sky, ending);
+    lastEnding = ending;
     lastTick = tick;
     view.clearRect(0, 0, 550, 430);
     const left = -28 + offset;

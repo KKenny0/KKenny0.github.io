@@ -1,3 +1,5 @@
+import { endings } from "./harbor.js";
+
 const haze = {
   clear: [0, 0, 0, 0],
   clouds: [174, 204, 220, .14],
@@ -70,17 +72,26 @@ function cloud(ctx, x, y, size, color) {
   ctx.fillRect(x + size - 2, y - 2, 6, 1);
 }
 
-function beacon(ctx, tick) {
+function beacon(ctx, tick, lit) {
   const phase = (tick % 88) / 88;
   const beam = Math.pow(Math.max(0, Math.cos(phase * Math.PI * 2)), 9);
   ctx.fillStyle = "#ffdaa4";
   for (const [x, y] of [[194, 58], [224, 69], [230, 69], [243, 74], [247, 74], [253, 73], [261, 83]]) {
     ctx.fillRect(x, y, 2, 1);
   }
-  for (let i = 0; i < 68; i++) {
+  const reach = lit ? 112 : 68;
+  const slope = lit ? .14 + .19 * Math.sin(phase * Math.PI * 2)
+    : -.15 - .07 * Math.sin(phase * Math.PI * 2);
+  if (lit) {
+    ctx.fillStyle = "#ffb13688";
+    ctx.fillRect(190, 55, 10, 8);
+    ctx.fillStyle = "#fff8ad";
+  }
+  for (let i = 0; i < reach; i++) {
     const width = Math.ceil(i / 13);
-    ctx.globalAlpha = (.12 + beam * .52) * (1 - i / 68) ** 2;
-    const y = Math.round(58 - i * (.15 + .07 * Math.sin(phase * Math.PI * 2)));
+    ctx.globalAlpha = lit ? (.58 + beam * .3) * (1 - i / reach)
+      : (.12 + beam * .52) * (1 - i / reach) ** 2;
+    const y = Math.round(58 + i * slope);
     ctx.fillRect(194 - i, y - width, 1, 2 * width + 1);
   }
   ctx.globalAlpha = 1;
@@ -93,7 +104,7 @@ export function passingBirds(t, sky) {
   return !sky.evening && !sky.rain && !sky.mist && phase >= 68 && phase <= 148;
 }
 
-export function skyline(ctx, t, tick, offset, sky) {
+export function skyline(ctx, t, tick, offset, sky, ending) {
   ctx.save();
   const drift = Math.round(-offset / 3);
   ridge(ctx, 91, 169, drift, 8, sky.night ? "#444775" : "#929bba6b");
@@ -104,7 +115,13 @@ export function skyline(ctx, t, tick, offset, sky) {
     const x = (i * 77 + 157 + Math.round(tick * sky.wind / 4)) % 406 - 75;
     cloud(ctx, x + drift, 9 + (i * 11) % 34, 26 + (i * 23) % 43, color);
   }
-  if (sky.evening) beacon(ctx, tick);
+  const flash = ending === endings.reply && tick % 54 < 24 && tick % 8 < 4;
+  if (sky.evening || ending === endings.beacon || flash) beacon(ctx, tick, ending === endings.beacon);
+  if (flash) {
+    ctx.fillStyle = "#fff8ad";
+    ctx.fillRect(190, 58, 10, 2);
+    ctx.fillRect(194, 54, 2, 10);
+  }
   if (sky.night && !sky.rain && !sky.mist) {
     ctx.fillStyle = "#e6f2ff";
     for (let i = 0; i < 64; i++) {

@@ -1,0 +1,141 @@
+#visit-trigger {
+  border-left: 1px solid #99b5ab44;
+  padding: 6px 9px;
+  min-height: 34px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+#visit-trigger[aria-expanded="true"], #visit-trigger:hover { background: #38616a; }
+#visit-options {
+  position: absolute;
+  top: calc(100% + 7px);
+  right: 0;
+  width: min(315px, 94vw);
+  max-height: calc(100dvh - 95px);
+  overflow: auto;
+  padding: 14px;
+  color: #fff1d8;
+  background: #10333bf7;
+  box-shadow: inset 0 1px #9bb7b7, 0 3px #08262c, 0 14px 32px #091c2766;
+  border-radius: 4px;
+  font: 14px/1.4 var(--font-ui);
+}
+.visit-buttons, .stay-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+#visit-options button, #visit-options select, .stay-bar button {
+  background: #ffffff12;
+  border: 1px solid #ffefd52b;
+  min-height: 38px;
+  padding: 6px;
+  color: inherit;
+  font: inherit;
+  border-radius: 2px;
+}
+#visit-options :is(#take-photo,button:hover,button[aria-pressed="true"]), .stay-bar button:hover {
+  background: #ffe5ab;
+  color: #15333b;
+}
+#visit-options label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  margin-top: 12px;
+  border-top: 1px solid #ffffff29;
+}
+#visit-options select { background: #21434a; }
+#visit-options [data-stay="sunset"] { grid-column: 1 / -1; }
+#visit-options #backstage {
+  width: 100%;
+  margin-top: 12px;
+  border: 0;
+  color: #ffdf9f;
+  background: transparent;
+}
+#visit-options #backstage:hover { background: #ffffff16; }
+#bay-view, body[data-visit] :is(main > header,main > footer,#guide,#tip,.pet-finds) { display: none; }
+body[data-visit] main {
+  width: 100%;
+  max-width: none;
+}
+body[data-visit]:not(.photographing) #frame {
+  width: min(100vw,150dvh);
+  height: min(100dvh,66.6667vw);
+  max-height: none;
+  margin: auto;
+}
+body[data-visit]:not(.photographing) #frame.inside {
+  width: 100vw;
+  height: 100dvh;
+}
+body.ocean-view #bay-view {
+  display: block;
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  object-fit: cover;
+  object-position: 11% center;
+  image-rendering: pixelated;
+  z-index: 10;
+}
+body[data-visit="sea"]:has([data-ending="0"]) #bay-view { object-position: 61% center; }
+body[data-visit="sea"]:has([data-ending="2"]) #bay-view { object-position: 47% center; }
+body[data-visit="sea"]:has([data-ending="3"]) #bay-view { object-position: 36% center; }
+@keyframes trace-route {
+  0%, 10% { object-position: 17% center; }
+  90%, 100% { object-position: 60% center; }
+}
+@media (orientation: portrait) and (prefers-reduced-motion: no-preference) {
+  body[data-visit="sea"]:has([data-ending="3"]) #bay-view { animation: trace-route 9s ease-in-out infinite alternate; }
+}
+@media (orientation: portrait) and (prefers-reduced-motion: reduce) {
+  body[data-visit="sea"]:has([data-ending="3"]) #bay-view { object-fit: contain; background: #133b4b; }
+}
+body[data-visit="sunset"].ocean-view #bay-view,
+body[data-visit="film"].ocean-view #bay-view {
+  object-position: 10% center;
+}
+.stay-bar:not([hidden]) {
+  position: fixed;
+  z-index: 12;
+  left: 50%;
+  bottom: max(16px,env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 5px 6px 5px 16px;
+  color: var(--cream);
+  background: #10333bdf;
+  border-radius: 3px;
+  font: 14px/1.4 var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.stay-bar button { padding-inline: 14px; }
+@media (max-width: 1100px), (max-height: 590px) {
+  #visit-trigger { min-height: 28px; font-size: 12px; padding: 4px 6px; }
+  .view-tools #climate span { display: none; }
+}
+@media (orientation: portrait) and (max-width: 900px) {
+  #visit-options { right: 3vw; max-height: calc(100dvh - 130px); }
+}
+@media (max-width: 424px), (orientation: landscape) and (max-width: 790px) {
+  .view-tools #dusk { font-size: 11px; padding-inline: 4px; }
+}
+@media (max-width: 375px) {
+  .brand i { display: none; }
+  .view-tools { gap: 0; padding: 2px; }
+  .view-tools #fullscreen, .view-tools #climate, .view-tools #lang-toggle { padding-inline: 3px; }
+  .view-tools #climate::after { display: none; }
+  .brand { font-size: 16px; }
+  .view-tools > button, .view-tools #climate, #visit-trigger { padding-inline: 5px; }
+}
+@media (orientation: landscape) and (max-width: 640px) {
+  header nav button, .view-tools > button { padding-inline: 4px; }
+  #visit-options { max-height: calc(100dvh - 56px); }
+}

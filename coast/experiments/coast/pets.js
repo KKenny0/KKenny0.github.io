@@ -194,6 +194,7 @@ export function pets(
       () => command("touch"),
       "pet",
     );
+    target.dataset.pet = feline ? "cat" : "dog";
     target.onpointerdown = (event) => {
       if (event.isPrimary && event.button === 0)
         target.setPointerCapture(event.pointerId);
@@ -226,6 +227,7 @@ export function pets(
     let returningBall;
     let restFrame = -Infinity;
     let previous = 0;
+    let lastStop;
     let reducedAction, timeout;
     let lastWidth, lastHeight, lastTransform, lastHidden, lastToy, lastNest;
     function clearFeedback() {
@@ -314,6 +316,14 @@ export function pets(
       previous = frame;
       const state = posture(pet, trip);
       const { walking, resting, tick } = state;
+      const stop = resting ? trip.at : null;
+      if (stop !== lastStop) {
+        lastStop = stop;
+        if (stop) {
+          target.dataset.petStop = stop;
+          world.dispatchEvent(new CustomEvent("petstop", { detail: target.dataset }));
+        } else delete target.dataset.petStop;
+      }
       const { hover, attention } = trip;
       const response = reduced.matches
         ? reducedAction === "touch"

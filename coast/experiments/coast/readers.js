@@ -370,6 +370,12 @@ function portfolio(page) {
   );
 }
 
+let writingMemory;
+
+export function setWritingMemory(memory) {
+  writingMemory = memory;
+}
+
 function writing(page) {
   const en = isEn();
   const topicKeys = ["", "agents", "context", "memory", "notes"];
@@ -378,9 +384,8 @@ function writing(page) {
     const translated = SPECIMENS_EN[pair.pairIndex].s;
     return { ...pair.s, ...translated };
   });
-  let initial = [...articles, ...notes].find(
-    (a) => a.id === deskSelection()[1],
-  );
+  const selected = deskSelection()[1] || writingMemory?.current();
+  let initial = [...articles, ...notes].find((item) => item.id === selected);
   const initialTopic = notes.includes(initial)
     ? "notes"
     : (history.state?.filter ?? initial?.topic);
@@ -417,7 +422,10 @@ function writing(page) {
           if (topic === "notes") {
             selectPage("writing/" + item.id, topic);
             article.append(specimenLink(SPECIMEN_PAIRS[n]));
-          } else related(article, "writing/" + item.id, topic);
+          } else {
+            related(article, "writing/" + item.id, topic);
+            writingMemory?.remember(item.id);
+          }
           article.scrollTop = 0;
         },
         Math.max(0, entries.indexOf(initial)),

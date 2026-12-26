@@ -1,4 +1,5 @@
-import { isEn } from "./i18n.js";
+import { BOOKS } from "../../books.js";
+import { CLIMATE_TEXT, getLang, isEn } from "./i18n.js";
 import { projectDemosEn } from "./career-en.js";
 
 export function switcher(container, labels, update) {
@@ -19,16 +20,42 @@ export function switcher(container, labels, update) {
   select(0);
 }
 
+function deskBook() {
+  const cover = document.querySelector("#world .cover.current");
+  return BOOKS.find((book) => book.id === cover?.dataset.item);
+}
+
+function visitReview(en) {
+  const book = deskBook()?.title;
+  const album = document.querySelector("#world .cover.wall")?.getAttribute("aria-label");
+  const { period, weather } = document.body.dataset;
+  const climate = CLIMATE_TEXT[getLang()];
+  const sky = [climate.daylight[period], climate.weather[weather]].filter(Boolean).join(" · ");
+  const entries = [
+    book && (en ? `On the desk · ${book}` : `桌上在读 · 《${book}》`),
+    album && (en ? `On the wall · ${album}` : `唱片墙 · ${album}`),
+    sky && (en ? `Outside · ${sky}` : `窗外 · ${sky}`),
+  ];
+  return [
+    en ? "Your studio" : "你的工作室",
+    entries.filter(Boolean).join("\n"),
+    en ? "Current scene" : "当前场景",
+    en ? "Change the book, record or sky, then reopen Tracework to see your choices."
+      : "换一本书、一张唱片或调整窗外天气，再打开 Tracework 就能看到新的选择。",
+  ];
+}
+
 function tracework(stage) {
   const en = isEn();
-  const decisions = en
+  const examples = en
     ? projectDemosEn.tracework.decisions
     : [
         ["镜头", "在房间原位推进，沿用物件的坐标。", "空间设计", "书房和影音室都从全景靠近，返回时回到原来的房间。"],
         ["阅读", "书桌上的书和阅读者手中的书保持一致。", "书架陈列", "书封和书脊各占一半。访客取出一本书，详情只展示这本书的划线。"],
         ["隐私", "履历按业务方向组织。", "工作间整理", "保留项目职责、方法和结果，公司与学校资料做脱敏处理。"],
       ];
-  stage.innerHTML = `<output></output><details><summary>${en ? projectDemosEn.tracework.summary : "追溯来源"}</summary><div></div></details>`;
+  const decisions = [visitReview(en), ...examples];
+  stage.innerHTML = `<output style="white-space: pre-line"></output><details><summary>${en ? projectDemosEn.tracework.summary : "追溯来源"}</summary><div></div></details>`;
   switcher(stage, decisions.map(([name]) => name), (index) => {
     const [, decision, source, evidence] = decisions[index];
     stage.querySelector("output").textContent = decision;
@@ -45,7 +72,9 @@ function scriptWeaver(stage) {
         ["中景", "窗前的人抬头看了一眼。", "缓慢推近窗边的阅读者，右手停在书页中间，视线从书本移向海面。"],
         ["特写", "他夹好书签，合上了书。", "切到手指和书角，红色织带落在内页，封面慢慢合拢。"],
       ];
-  stage.innerHTML = `<div class="scene-line"></div><output></output>`;
+  stage.innerHTML = `<div class="scene-line"></div><output></output>
+    <button type="button">${en ? "Play all three shots in the studio" : "在工作室播放三个镜头"}</button>`;
+  stage.querySelector("button").onclick = () => window.dispatchEvent(new CustomEvent("coast:film"));
   switcher(stage, shots.map(([name]) => name), (index) => {
     const [, line, prompt] = shots[index];
     stage.querySelector(".scene-line").textContent = line;
@@ -56,7 +85,12 @@ function scriptWeaver(stage) {
 function kami(stage) {
   const en = isEn();
   const copy = projectDemosEn.kami;
+  const book = deskBook();
   stage.innerHTML = `<div class="paper-preview"><b>${en ? copy.title : "海湾笔记"}</b><div>${en ? copy.body : "书页上落着细长的窗影。远处的白帆穿过水面，风从窗缝中吹进来。"}</div></div>`;
+  if (book) {
+    stage.querySelector(".paper-preview b").textContent = en ? `Reading · ${book.title}` : `在读 · 《${book.title}》`;
+    stage.querySelector(".paper-preview div").textContent = book.highlights[0];
+  }
   switcher(stage, en ? copy.modes : ["暖纸", "夜读"], (index) => {
     stage.querySelector(".paper-preview").classList.toggle("night-paper", !!index);
   });
@@ -137,13 +171,20 @@ function cardSkill(stage) {
 function weave(stage) {
   const en = isEn();
   const copy = projectDemosEn.weave;
-  const evidence = en
+  const book = deskBook();
+  const examples = en
     ? copy.evidence
     : [
         ["书架陈列", "书架上同时展示封面和书脊。"],
         ["桌面在读", "更换在读书目后，桌面和人物手中的书同步更新。"],
         ["读书笔记", "书签记录上一次选择的划线，批注跟随对应段落。"],
       ];
+  const evidence = [...examples];
+  if (book) {
+    evidence[1] = en
+      ? ["Current book", `The reader by the window is reading ${book.title}.`]
+      : ["桌面在读", `窗边的人正在读《${book.title}》。`];
+  }
   stage.innerHTML = `<fieldset><legend>${en ? copy.legend : "选择写作材料"}</legend></fieldset><output></output>`;
   const sources = evidence.map(([name], index) => {
     const label = document.createElement("label");

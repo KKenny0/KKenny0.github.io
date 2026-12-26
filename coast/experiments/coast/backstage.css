@@ -1,0 +1,48 @@
+dialog.backstage {
+  width: min(920px, 94vw);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.backstage .strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.backstage figure {
+  margin: 0;
+  padding: 14px;
+}
+
+.backstage .demo-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.backstage button {
+  padding: 6px 12px;
+  color: inherit;
+  border: 1px solid currentColor;
+}
+
+.backstage button[aria-pressed="true"] {
+  background: #204849;
+  color: #fff0ce;
+}
+
+.backstage img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 58svh;
+  object-fit: contain;
+  background: #251e19;
+}
+
+.backstage figcaption {
+  margin-top: 10px;
+  line-height: 1.6;
+}

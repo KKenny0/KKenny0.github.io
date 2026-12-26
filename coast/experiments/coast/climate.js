@@ -103,7 +103,8 @@ export function installClimate(read, save, render) {
   }
 
   function updateSky(date) {
-    const period = selected.period === "auto" ? localPeriod(date) : selected.period;
+    const current = selected.period === "auto" ? localPeriod(date) : selected.period;
+    const period = document.body.dataset.visit === "sunset" ? "dusk" : current;
     const automatic = selected.weather === "auto" || selected.weather === "local";
     const condition = automatic ? reading?.scene ?? coastalWeather(date) : selected.weather;
     if (period === sky.period && condition === sky.weather) return;
@@ -228,7 +229,7 @@ export function installClimate(read, save, render) {
       }
     }
     show();
-    if (selected.period === "auto" || selected.weather === "auto" || selected.weather === "local") {
+    if (document.body.dataset.visit === "sunset" || selected.period === "auto" || selected.weather === "auto" || selected.weather === "local") {
       timer = setTimeout(refresh, minute - Date.now() % minute);
     }
   }
@@ -293,7 +294,7 @@ export function installClimate(read, save, render) {
     toggle(false);
     trigger.focus();
   }, true);
-  for (const event of ["focus", "pageshow", "offline"]) {
+  for (const event of ["focus", "pageshow", "offline", "coast:clock"]) {
     window.addEventListener(event, refresh);
   }
   window.addEventListener("online", () => {

@@ -33,6 +33,7 @@ export function animateStudio(world, hotspot, controls, bookColor, tempo, album,
   let timer,
     frame = 0;
   let redrawPending = true;
+  let filmShot;
   const drawSea = coast(world, reduced, refresh);
   const drawPets = pets(
     world,
@@ -74,7 +75,13 @@ export function animateStudio(world, hotspot, controls, bookColor, tempo, album,
     const outdoors = passingBirds(t, sky) || (sky.rain && t % 310 > 68 && t % 310 < 130);
     const glance = outdoors && phase >= 87 && phase < 107 && !turning
       ? -.9 * Math.sin(Math.PI * (phase - 87) / 20) : 0;
-    reader(reading.time, bookColor(), swap, reading.watch || glance);
+    if (document.body.dataset.visit === "film" && filmShot) {
+      const elapsed = reduced.matches ? 22 : Math.min(24, t - filmShot.frame);
+      const time = filmShot.close ? 69 + elapsed : 50 + Math.min(elapsed, 17);
+      reader(time, bookColor(), Infinity, filmShot.close ? 0 : -Math.min(1, elapsed / 8));
+    } else {
+      reader(reading.time, bookColor(), swap, reading.watch || glance);
+    }
     worker(working.time, working.watch);
     if (change >= albumDuration / 2) vinyl = album();
     listener(listening.time, tempo(), change, listening.watch, vinyl);
@@ -139,6 +146,7 @@ export function animateStudio(world, hotspot, controls, bookColor, tempo, album,
   });
   sync();
   return (kind) => {
+    if (kind === "film") filmShot = { frame, close: world.dataset.shot === "2" };
     if (!reduced.matches) {
       if (kind === "book") bookRequested = true;
       if (kind === "album") {

@@ -11,6 +11,11 @@
     <link rel="stylesheet" href="coast.css" />
     <link rel="stylesheet" href="career.css" />
     <link rel="stylesheet" href="i18n.css" />
+    <link rel="stylesheet" href="visit.css" />
+    <link rel="stylesheet" href="echoes.css" />
+    <link rel="stylesheet" href="photo.css" />
+    <link rel="stylesheet" href="keepsakes.css" />
+    <link rel="stylesheet" href="backstage.css" />
     <link rel="preload" as="image" href="art/rooms/studio.webp" media="(width > 600px)" fetchpriority="high" />
     <link rel="preload" as="image" href="art/rooms/studio-small.webp" media="(width <= 600px)" fetchpriority="high" />
   </head>
@@ -40,6 +45,26 @@
             </div>
           </div>
           <button id="dusk" aria-label="切换日景和日暮">☾ 日暮</button>
+          <div class="visit-tools">
+            <button id="visit-trigger" aria-expanded="false" aria-controls="visit-options" data-visit-zh="体验" data-visit-en="Explore">体验</button>
+            <section id="visit-options" hidden>
+              <div class="visit-buttons">
+                <button id="take-photo" data-visit-zh="拍明信片" data-visit-en="Take a postcard">拍明信片</button>
+                <button id="ambience"></button>
+              </div>
+              <label for="stay-length">
+                <span data-visit-zh="陪伴时长" data-visit-en="Stay for">陪伴时长</span>
+                <select id="stay-length">
+                  <option value="0" data-visit-zh="不限时" data-visit-en="No limit">不限时</option>
+                  <option value="15" data-visit-zh="15 分钟" data-visit-en="15 min">15 分钟</option>
+                  <option value="25" data-visit-zh="25 分钟" data-visit-en="25 min">25 分钟</option>
+                  <option value="45" data-visit-zh="45 分钟" data-visit-en="45 min">45 分钟</option>
+                </select>
+              </label>
+              <div class="stay-options"></div>
+              <button id="backstage" data-visit-zh="工作室是怎样建成的" data-visit-en="Making the studio">工作室是怎样建成的</button>
+            </section>
+          </div>
           <button id="fullscreen" hidden>全屏</button>
           <button id="lang-toggle" type="button" aria-label="Switch to English">EN</button>
         </div>
@@ -78,6 +103,10 @@
         <div id="actions"></div>
         <a id="classic-home" class="home-link" href="/zh/" aria-label="返回传统主页">传统主页</a>
       </footer>
+      <div class="stay-bar" hidden>
+        <span id="visit-status"></span>
+        <button id="leave-view" data-visit-zh="退出" data-visit-en="Exit">退出</button>
+      </div>
     </main>
     <dialog aria-labelledby="title">
       <div class="strip">

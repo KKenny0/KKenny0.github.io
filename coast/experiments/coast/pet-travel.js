@@ -27,6 +27,7 @@ const cats = [
   ["basket", 244],
 ];
 const dogs = [
+  ["studyFoot", 70],
   ["shore", 146],
   ["gym", 93],
   ["cushion", 168],
@@ -167,6 +168,7 @@ function transition(pet, mode) {
 }
 
 function nextVisit(pet, evening) {
+  if (evening && pet.stops[pet.next][0] === "studyFoot") pet.next++;
   let [goal, stay] = pet.stops[pet.next];
   if (evening && pet.at !== pet.home && goal !== pet.home && goal !== "play") {
     goal = pet.home;
@@ -416,6 +418,12 @@ export function createTravel() {
     if (dogReady) depart(dog, cat);
     encounter(cat, dog, frame, evening);
     encounter(dog, cat, frame, evening);
+    if (cat.mode === "pause" && cat.at === "perch" &&
+        dog.mode === "pause" && dog.at === "studyFoot") {
+      const together = Math.min(cat.age, dog.age);
+      if (together === 3 && !dog.response) dog.attention = 18;
+      if (together === 10 && !cat.response) cat.hover = 15;
+    }
   }
   return { residents, order, rest, touch, update };
 }

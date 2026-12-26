@@ -24,6 +24,14 @@ import {
   ui,
 } from "./i18n.js";
 
+import { installVisit } from "./visit.js";
+import { installHarbor } from "./harbor.js";
+import { installKeepsakes, renderKeepsakes } from "./keepsakes.js";
+import { installEchoes } from "./echoes.js";
+import { installSeasons } from "./seasons.js";
+
+let refreshEchoes;
+let shotView;
 const choices = new Map();
 function read(key) {
   if (choices.has(key)) return choices.get(key);
@@ -35,6 +43,7 @@ function read(key) {
 }
 function save(key, value) {
   choices.set(key, value);
+  if (refreshEchoes) queueMicrotask(refreshEchoes);
   try {
     localStorage.setItem(key, value);
     return true;
@@ -58,6 +67,7 @@ const rooms = [
     actor: [493, 242, 98, 138],
     hint: "点书封或书脊翻阅划线",
     portraitView: [510, 252, 585],
+    stayCenter: 525,
     close: [639, 196, 264],
     action: "靠近书架",
   },
@@ -68,6 +78,7 @@ const rooms = [
     actor: [968, 234, 84, 95],
     hint: "点墙上的唱片或柜中的专辑",
     portraitView: [1105, 270, 535],
+    stayCenter: 1058,
     close: [1165, 245, 338],
     action: "靠近唱片柜",
   },
@@ -75,6 +86,7 @@ const rooms = [
     name: "工作间",
     view: [482, 654, 590],
     portraitView: [530, 654, 502],
+    stayCenter: 484,
     area: [296, 499, 421, 287],
     actor: [499, 545, 82, 100],
     hint: "点文件架看履历，点电脑看项目，点手稿看写作",
@@ -145,13 +157,20 @@ function position() {
     (width <= 900 && matchMedia("(orientation: portrait)").matches);
   const view = rooms[room];
   const portraitView = portrait && view.portraitView;
-  const [x, y, span] = closeUp ? view.close : portraitView || view.view;
+  const visit = document.body.dataset.visit;
+  const immersed = visit && visit !== "photo" && room;
+  const [center, y, span] = shotView || (closeUp ? view.close : portraitView || view.view);
+  const x = immersed && portrait && !shotView ? view.stayCenter ?? center : center;
   const screen =
     !!document.fullscreenElement ||
     document.body.classList.contains("expanded");
   const naturalFit =
     (width / span) * (portrait && room && !closeUp && !portraitView ? 1.34 : 1);
-  const fit = screen ? Math.min(naturalFit, height / (span / 1.5)) : naturalFit;
+  let fit = screen ? Math.min(naturalFit, height / (span / 1.5)) : naturalFit;
+  if (immersed) {
+    const sceneHeight = shotView ? span * 1.03 : 525;
+    fit = Math.max(width / 1536, Math.min(width / span, height / (span * .47)), height / sceneHeight);
+  }
   const left =
     width > 1536 * fit
       ? (width - 1536 * fit) / 2
@@ -451,6 +470,7 @@ function introduce(index) {
   fromActor = 0;
 }
 function paint() {
+  shotView = null;
   const [value, ...steps] = location.hash.slice(1).split("/");
   room = Number(value) || 0;
   if (room !== 3) fromActor = 0;
@@ -586,6 +606,7 @@ function paint() {
   }
   if (room === 1 && level === "specimens") renderSpecimens(Number(detail));
   if (!dialog.open) transferOrigin = null;
+  refreshEchoes?.();
 }
 function back() {
   move(closeUp ? room : 0);
@@ -593,7 +614,7 @@ function back() {
 $("#back").onclick = back;
 window.onhashchange = paint;
 window.onkeydown = (e) => {
-  if (e.key !== "Escape" || dialog.open) return;
+  if (e.key !== "Escape" || document.querySelector("dialog[open]") || document.body.dataset.visit || e.defaultPrevented) return;
   if (document.body.classList.contains("expanded")) {
     document.body.classList.remove("expanded");
     screenChanged();
@@ -712,6 +733,7 @@ dialog.onclick = (e) => {
   if (e.target === dialog) dismiss();
 };
 dialog.onclose = () => {
+  if (document.body.dataset.visit) return;
   tip.hidden = true;
   if (!dialog.open) {
     cancelPendingOpen();
@@ -1069,6 +1091,7 @@ function renderSpecimens(number) {
     back.className = "source-back";
     page.prepend(back);
   }
+  renderKeepsakes(page);
   if (collected(pair)) button($(".bottom"), copy.specimensCollected, null).disabled = true;
   else if (!locked)
     button($(".bottom"), copy.specimensCollect, () => {
@@ -1357,6 +1380,37 @@ fullscreen.onclick = async () => {
   }
   screenChanged();
 };
+installHarbor({ world, read, save });
+installKeepsakes({ world, frame, read, save });
+refreshEchoes = installEchoes({ world, read, save });
+installSeasons({ world });
+
+installVisit({
+  world, frame, viewport, read, save, animate,
+  setView(index, camera) {
+    room = index;
+    closeUp = false;
+    shotView = camera;
+    frame.classList.remove("near", "shelf");
+    frame.classList.toggle("inside", room !== 0);
+    world.dataset.room = room;
+    scenery(room);
+    position();
+  },
+  restore(route) {
+    if (!route.modal) return paint();
+    room = route.room;
+    closeUp = route.near;
+    shotView = null;
+    frame.classList.toggle("near", closeUp);
+    frame.classList.add("inside");
+    world.dataset.room = room;
+    scenery(room);
+    position();
+    route.modal.showModal();
+    route.focus?.focus({ preventScroll: true });
+  },
+});
 syncChrome();
 paint();
 new ResizeObserver(() => {

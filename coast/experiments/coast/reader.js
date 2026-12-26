@@ -1,4 +1,5 @@
 import { cut, gaze, place } from "./articulation.js";
+import { ending } from "./harbor.js";
 import {
   bookDuration,
   hold,
@@ -181,17 +182,26 @@ export function readingRoutine(ctx, { oval, path }, frames) {
   };
   let color;
   let book;
+  let seenEnding;
+  let glanceStart;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   return (time, nextColor, change, watch) => {
+    if (seenEnding !== ending) {
+      seenEnding = ending;
+      glanceStart = time;
+    }
     const t = time % periods.reading;
     if (!book || (color !== nextColor && change >= 10)) {
       color = nextColor;
       book = bookLayers(frames, color);
     }
     const close = Math.max(hold(change, 0, bookDuration, 8), hold(t, 80, 112, 8));
-    const look = Math.max(hold(t, 83, 111, 9), close * 0.5);
+    const bay = ending === null ? 0 : reduced.matches ? 1 : hold(time - glanceStart, -1, 40, 6);
+    const look = Math.max(hold(t, 83, 111, 9), close * 0.5, bay);
     const blink = hold(time % 51, 0, 4, 2);
-    const focus = pageTurn(t);
-    const glance = Math.abs(watch);
+    const focus = pageTurn(t) * (1 - bay);
+    const attention = mix(watch, -1, bay);
+    const glance = Math.abs(attention);
     const breath = Math.round(Math.sin(time * 0.14));
     oval(520, 376, 28, 5, "#411d0e77", null);
     oval(546, 346, 32, 7, "#43231388", null);
@@ -203,15 +213,15 @@ export function readingRoutine(ctx, { oval, path }, frames) {
     path("#df8e56", [69, 76, 82, 76, 84, 84, 77, 87, 71, 85]);
     ctx.save();
     ctx.translate(
-      78 + Math.round(6 * watch - 5 * look),
+      78 + Math.round(6 * attention - 5 * look),
       83 + breath - Math.round(3 * look + 3 * focus),
     );
-    ctx.rotate(0.19 * look + 0.13 * watch);
+    ctx.rotate(0.19 * look + 0.13 * attention);
     ctx.translate(-78, -83);
     ctx.imageSmoothingEnabled = true;
     ctx.drawImage(head, 0, 0);
-    const direction = watch
-      ? 2 * watch
+    const direction = attention
+      ? 2 * attention
       : mix(1.4 * Math.sin(time * 0.22), -1.5, look);
     const openness =
       mix(0.65, 1, Math.max(look, glance)) * (1 - blink * (1 - glance));

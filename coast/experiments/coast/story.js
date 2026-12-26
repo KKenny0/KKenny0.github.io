@@ -2,6 +2,14 @@ import { illustration } from "./stage.js";
 import { switcher } from "./project-demos.js";
 import { isEn } from "./i18n.js";
 import { careerUiEn, storyEn } from "./career-en.js";
+import { chooseEnding, ending as savedEnding, endings } from "./harbor.js";
+
+const aftermath = [
+  ["灯塔的光束扫过海湾。", "The lighthouse beam sweeps across the bay."],
+  ["海上的船也闪了三次灯。", "A boat flashes back three times."],
+  ["林遥把白色小船系在码头边。", "Lin Yao ties the white skiff to the pier."],
+  ["海图上，航线绕过礁石，通向旧港。", "The chart shows a course past the reef into the old harbor."],
+];
 
 const routes = [
   {
@@ -68,6 +76,7 @@ function story(stage) {
       <p class="fact"></p>
       <div class="leaves" role="group" aria-label="${en ? data.leavesLabel : "选择下一步"}"></div>
       <output></output>
+      <button type="button" hidden>${en ? "View the bay" : "看海湾"}</button>
     </div>`;
   const context = document.createElement("dl");
   context.className = "script-context";
@@ -88,7 +97,13 @@ function story(stage) {
   const scene = stage.querySelector(".scene");
   const leaves = stage.querySelector(".leaves");
   const output = stage.querySelector("output");
+  const bay = stage.querySelector(".script-lines > button");
+  bay.onclick = (event) => {
+    event.stopPropagation();
+    window.dispatchEvent(new CustomEvent("coast:bay"));
+  };
   function visit(index) {
+    bay.hidden = true;
     const route = list[index];
     const object = frame("routes", index + 4, route.prop);
     scene.replaceChildren(frame("frames", index + 2, route.fact), object);
@@ -101,16 +116,26 @@ function story(stage) {
       const button = document.createElement("button");
       button.textContent = label;
       button.setAttribute("aria-pressed", false);
-      button.onclick = () => {
+      const id = index * 2 + i;
+      function showEnding() {
         for (const option of leaves.children) option.setAttribute("aria-pressed", option === button);
-        scene.replaceChildren(frame("routes", index * 2 + i, ending));
+        scene.replaceChildren(frame("routes", id, ending));
         describe(route, choice);
-        output.innerHTML = `<p>${ending}</p><span>${en ? data.writeNextPrefix : "写入下一幕　"}${state}</span>`;
+        const next = aftermath[id][en ? 1 : 0];
+        output.innerHTML = `<p>${ending}${en ? " " : ""}${next}</p><span>${en ? data.writeNextPrefix : "写入下一幕　"}${state}</span>`;
+        bay.hidden = false;
+      }
+      button.onclick = () => {
+        chooseEnding(id);
+        showEnding();
       };
       leaves.append(button);
+      if (savedEnding === id) showEnding();
     }
   }
-  switcher(stage.querySelector(".paths"), list.map((r) => r.name), visit);
+  const paths = stage.querySelector(".paths");
+  switcher(paths, list.map((r) => r.name), visit);
+  if (savedEnding >= endings.dock) paths.querySelectorAll("button")[1].click();
 }
 
 const shots = [

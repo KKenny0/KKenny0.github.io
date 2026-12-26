@@ -1,0 +1,89 @@
+.pet-finds {
+  position: absolute;
+  z-index: 3;
+  bottom: 8px;
+  left: 8px;
+  width: min(310px, 100% - 16px);
+  max-height: calc(100% - 16px);
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: start;
+  gap: 6px;
+  pointer-events: none;
+  font: 13px/1.55 var(--font-ui);
+}
+
+#frame.inside .pet-finds,
+#frame[inert] .pet-finds,
+body.photographing .pet-finds,
+body.sky-open .pet-finds {
+  display: none;
+}
+
+.pet-finds > button,
+#pet-notes {
+  pointer-events: auto;
+  border: 1px solid #e4bd85;
+  box-shadow: 0 2px #09232c;
+}
+
+.pet-finds > button {
+  flex: none;
+  padding: 5px 10px;
+  min-height: 34px;
+  color: #fff2ce;
+  background: #102d37ed;
+}
+
+.pet-finds > button:hover {
+  background: #24545a;
+}
+
+#pet-notes {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 4px 14px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: #392b20;
+  background: #fff1d5;
+}
+
+#pet-notes a {
+  display: block;
+  padding-block: 9px;
+  color: #185655;
+  font-weight: bold;
+}
+
+.keepsakes {
+  margin-block: 18px;
+}
+
+.keepsake {
+  padding: 0;
+  border-top: 1px solid #ad885e80;
+}
+
+#pet-notes .keepsake:first-child {
+  border-top: 0;
+}
+
+.keepsake summary {
+  padding-block: 8px;
+}
+
+.keepsake p {
+  margin: 0;
+  line-height: 1.65;
+}
+
+.keepsake small {
+  margin: 5px 0 10px;
+  color: #71502f;
+}
+
+#pet-notes :focus-visible {
+  outline: 2px solid #185655;
+  outline-offset: 1px;
+}
