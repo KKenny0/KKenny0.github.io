@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Kenny.OS · 错层滨海工作室</title>
+    <meta name="description" content="在 Kenny 的滨海工作室里翻书、换唱片、查看项目与手稿，或陪三花猫和吉娃娃玩一会儿。" />
+    <link rel="icon" type="image/png" sizes="64x64" href="art/objects/icon.png" />
+    <link rel="stylesheet" href="studio.css" />
+    <link rel="stylesheet" href="details.css" />
+    <link rel="stylesheet" href="coast.css" />
+    <link rel="stylesheet" href="career.css" />
+    <link rel="stylesheet" href="i18n.css" />
+    <link rel="preload" as="image" href="art/rooms/studio.webp" media="(width > 600px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="art/rooms/studio-small.webp" media="(width <= 600px)" fetchpriority="high" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <a href="#" class="brand"><i></i>Kenny.OS</a>
+        <nav aria-label="空间"></nav>
+        <div class="view-tools">
+          <div class="sky-tools">
+            <button id="climate" aria-controls="sky-choice" aria-expanded="false">
+              <canvas width="22" height="20" aria-hidden="true"></canvas>
+              <span>时段与天气</span>
+            </button>
+            <div id="sky-choice" hidden>
+              <fieldset class="period"><legend>时段 <span></span></legend></fieldset>
+              <fieldset class="weather"><legend>天气 <span></span></legend></fieldset>
+              <div class="weather-source">
+                <button id="local-weather" aria-describedby="weather-credit">同步当地天气</button>
+                <div id="weather-credit">
+                  <span>授权后将发送大致位置</span>
+                  <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> ·
+                  <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
+                </div>
+              </div>
+              <div id="weather-status" role="status"></div>
+            </div>
+          </div>
+          <button id="dusk" aria-label="切换日景和日暮">☾ 日暮</button>
+          <button id="fullscreen" hidden>全屏</button>
+          <button id="lang-toggle" type="button" aria-label="Switch to English">EN</button>
+        </div>
+      </header>
+      <section id="frame" aria-label="错层滨海工作室">
+        <div id="world">
+          <picture>
+            <source media="(width <= 600px)" srcset="art/rooms/studio-small.webp" />
+            <img
+              id="interior"
+              src="art/rooms/studio.webp"
+              width="1536"
+              height="1024"
+              fetchpriority="high"
+              decoding="async"
+              alt="错层滨海工作室，窗边有人看书，唱机旁有人听歌，楼下有人写作和打卡。"
+            />
+          </picture>
+          <div id="monitor" role="img" aria-label="显示器"></div>
+          <div class="daylight"></div>
+          <div class="twilight"></div>
+          <div class="atmosphere"></div>
+          <div class="shelf-lights" aria-hidden="true"></div>
+          <div class="lamps"></div>
+        </div>
+        <div id="tip" role="status" hidden></div>
+        <div id="guide" class="first-guide" role="region" aria-label="使用引导" hidden>
+          <span id="guide-text">点空间或人物走近探索，可翻书、换唱片与看项目</span>
+          <button id="guide-dismiss" type="button" aria-label="关闭引导">×</button>
+        </div>
+        <div class="load-state" role="status" hidden></div>
+      </section>
+      <footer>
+        <button id="back" hidden>← 返回</button>
+        <div id="caption" aria-live="polite"></div>
+        <div id="actions"></div>
+        <a id="classic-home" class="home-link" href="/zh/" aria-label="返回传统主页">传统主页</a>
+      </footer>
+    </main>
+    <dialog aria-labelledby="title">
+      <div class="strip">
+        <span id="label"></span><button id="close" aria-label="关闭">×</button>
+      </div>
+      <div id="page"></div>
+    </dialog>
+    <script type="module" src="studio.js"></script>
+  </body>
+</html>

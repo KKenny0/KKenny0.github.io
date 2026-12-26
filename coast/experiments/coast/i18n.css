@@ -1,0 +1,190 @@
+#lang-toggle {
+  color: var(--header-ink);
+  font: 14px / 1.35 var(--font-ui);
+  padding: 8px 10px;
+  min-width: 34px;
+  min-height: 34px;
+  white-space: nowrap;
+  border-radius: 1px;
+  background: transparent;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 8px 13px;
+  border-radius: 1px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font: 14px / 1.35 var(--font-ui);
+  background: var(--control);
+  color: #fff1da;
+  text-shadow: none;
+  box-shadow: 0 2px #08262c, inset 0 1px #a7d2cb47;
+}
+@media (hover: hover) {
+  .home-link:hover {
+    background-color: #38616a;
+    color: #fff8e5;
+  }
+}
+.first-guide {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100% - 20px);
+  padding: 4px 5px 4px 10px;
+  font: 12px / 1.45 var(--font-ui);
+  color: #fff2ce;
+  background-color: #102d37eb;
+  border: 1px solid #e4bd85;
+  box-shadow: 0 2px #09232c, inset 0 0 0 1px #16444a;
+}
+.first-guide[hidden],
+#frame.inside .first-guide,
+body.sky-open .first-guide {
+  display: none;
+}
+#guide-dismiss {
+  flex: none;
+  min-width: 24px;
+  min-height: 24px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 2px;
+  font: 16px / 1 var(--font-ui);
+  color: #ffe5ab;
+  background: #ffffff14;
+}
+#guide-dismiss:hover,
+#guide-dismiss:focus-visible {
+  background: #903e26;
+  color: #fff6dc;
+}
+.training .grid button[data-done="true"] {
+  background-image: linear-gradient(-45deg, #a4462a 0 7px, transparent 7px);
+  box-shadow: inset 0 0 0 2px #af442d;
+}
+:root[lang="en"] .weeks strong {
+  width: 4.5em;
+}
+:root[lang="en"] .tray button {
+  font-size: 11px;
+  padding-inline: 2px;
+}
+:root[lang="en"] #sky-choice button {
+  font-size: 12px;
+  padding-inline: 3px;
+}
+:root[lang="en"] .signature span {
+  letter-spacing: 0.04em;
+}
+@media (max-width: 1040px), (max-height: 714px) and (orientation: landscape) {
+  #lang-toggle {
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 900px) and (orientation: portrait) {
+  #lang-toggle {
+    position: static;
+    padding: 6px 8px;
+    font-size: 13px;
+  }
+  .home-link {
+    font-size: 13px;
+    min-height: 36px;
+    padding: 7px 9px;
+  }
+  .first-guide {
+    top: 8px;
+    left: 8px;
+    max-width: calc(100% - 16px);
+    font-size: 11px;
+    padding: 3px 4px 3px 8px;
+  }
+  :root[lang="en"] nav button {
+    font-size: 12px;
+    padding-inline: 2px;
+  }
+}
+@media (max-width: 380px) and (orientation: portrait), (max-height: 560px) and (orientation: portrait) {
+  #frame.inside + footer .home-link {
+    display: none;
+  }
+}
+@media (max-width: 359px) and (orientation: portrait) {
+  #lang-toggle {
+    padding-inline: 5px;
+    min-width: 28px;
+    font-size: 12px;
+  }
+  .brand {
+    font-size: 17px;
+  }
+  #climate,
+  #fullscreen,
+  #dusk {
+    padding-inline: 5px;
+    font-size: 12px;
+  }
+  .home-link {
+    font-size: 12px;
+    padding: 6px 8px;
+  }
+  :root[lang="en"] nav button {
+    font-size: 11px;
+    padding-inline: 1px;
+  }
+  :root[lang="en"] #sky-choice button {
+    font-size: 11px;
+    padding-inline: 1px;
+  }
+}
+@media (orientation: landscape) and (max-height: 590px) {
+  #lang-toggle {
+    font-size: 12px;
+    padding: 4px 6px;
+    min-height: 28px;
+  }
+  .home-link {
+    font-size: 12px;
+    padding: 4px 7px;
+    min-height: 28px;
+  }
+  #frame.inside + footer .home-link {
+    display: none;
+  }
+  .first-guide {
+    top: 6px;
+    left: 6px;
+    max-width: calc(100% - 12px);
+    font-size: 11px;
+    padding: 2px 4px 2px 8px;
+  }
+  :root[lang="en"] header nav button,
+  :root[lang="en"] #dusk,
+  :root[lang="en"] #fullscreen,
+  :root[lang="en"] #lang-toggle {
+    font-size: 11px;
+    padding: 4px 5px;
+  }
+}
+@media (max-width: 740px) {
+  :root[lang="en"] .training .exercises button {
+    font-size: 12px;
+  }
+}
+
+:root[lang="en"] .case-title {
+  overflow-wrap: anywhere;
+}
+:root[lang="en"] .case-title span {
+  white-space: normal;
+}

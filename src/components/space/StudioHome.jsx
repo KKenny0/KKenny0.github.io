@@ -586,6 +586,12 @@ export default function StudioHome({lang}) {
                     <SceneLink route={{view: 'about'}} lang={lang}>
                       {text('策展人履历 ↗', 'BIOGRAPHY ↗')}
                     </SceneLink>
+                    <a
+                      href={zh ? '/coast/?lang=zh' : '/coast/?lang=en'}
+                      aria-label={text('进入滨海工作室交互空间', 'Enter Coast Studio interactive space')}
+                    >
+                      {text('滨海工作室 ↗', 'COAST STUDIO ↗')}
+                    </a>
                   </div>
                 </aside>
               </div>
